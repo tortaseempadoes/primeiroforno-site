@@ -259,6 +259,7 @@ salgado:`<svg width="150" height="120" viewBox="0 0 150 120" aria-hidden="true">
 };
 const BG={bolo:'#FDE3D3',caseiro:'#FBE7CC',pao:'#F6DFC4',torta:'#FFF0C9',kit:'#FCDCCB',doce:'#F7E2D6',salgado:'#FBE6C8'};
 
+const RECHEIOS=['Ninho com morango','Maracujá trufado','Abacaxi','Beijinho','Dois amores','Brigadeiro','Paçoca','Baba de moça','Chocolate','Crocante'];
 const CATS=[
 {id:'bolos-festa',n:'Bolos de festa',d:'Recheados e decorados, vendidos por quilo. Decoração personalizada com tema, nome e idade.',il:'bolo'},
 {id:'bolos-caseiros',n:'Bolos caseiros',d:'O bolo da tarde, com cobertura generosa.',il:'caseiro'},
@@ -273,16 +274,15 @@ const CASEIRO=[{l:'Pequeno',p:55,i:'8 a 10 fatias'},{l:'Grande',p:95,i:'15 a 20 
 const PAO=[{l:'Pequeno',p:65,i:'cerca de 6 fatias'},{l:'Grande',p:100,i:'cerca de 10 fatias'}];
 const cento=(m,c)=>[{l:'Meio cento',p:m,i:'50 unidades'},{l:'Cento',p:c,i:'100 unidades'}];
 const P=[
-{id:'f1',cat:'bolos-festa',n:'Chocolate com maracujá',d:'Massa de chocolate com recheio de maracujá.',s:KG,x:DECOR},
-{id:'f2',cat:'bolos-festa',n:'Ninho com morango',d:'Recheio de creme de leite Ninho com morangos.',s:KG,x:DECOR},
+{id:'f1',cat:'bolos-festa',n:'Bolo de festa',d:'Escolha o tamanho e o recheio. Quer combinar recheios diferentes? Combine com a gente pelo WhatsApp.',s:KG,o:[['Recheio',RECHEIOS]],x:DECOR},
 {id:'c1',cat:'bolos-caseiros',n:'Cenoura com cobertura de chocolate',s:CASEIRO},
 {id:'c2',cat:'bolos-caseiros',n:'Laranja com cobertura de laranja',s:CASEIRO},
 {id:'p1',cat:'paes',n:'Pão italiano recheado',s:PAO},
 {id:'p2',cat:'paes',n:'Pão de calabresa',s:PAO},
 {id:'t1',cat:'tortas',n:'Quiche de alho-poró',s:[{l:'18 cm',p:75,i:'6 fatias'},{l:'20 cm',p:90,i:'8 fatias'},{l:'26 cm',p:150,i:'12 a 15 fatias'}]},
 {id:'t2',cat:'tortas',n:'Empadão de frango',s:[{l:'18 cm',p:70,i:'6 a 8 fatias'},{l:'20 cm',p:85,i:'8 a 10 fatias'},{l:'26 cm',p:135,i:'12 a 15 fatias'}]},
-{id:'k1',cat:'kits',n:'Kit 10 pessoas',d:'Bolo de 1 kg, 50 salgados, 30 doces e 1 refrigerante de 1 L.',s:[{l:'Kit',p:189,i:'serve 10 pessoas'}],o:[['Sabor do bolo',['Chocolate com maracujá','Ninho com morango']]]},
-{id:'k2',cat:'kits',n:'Kit 20 pessoas',d:'Bolo de 2 kg, 100 salgados, 50 doces e 1 refrigerante de 1 L.',s:[{l:'Kit',p:329,i:'serve 20 pessoas'}],o:[['Sabor do bolo',['Chocolate com maracujá','Ninho com morango']]]},
+{id:'k1',cat:'kits',n:'Kit 10 pessoas',d:'Bolo de 1 kg, 50 salgados, 30 doces e 1 refrigerante de 1 L.',s:[{l:'Kit',p:189,i:'serve 10 pessoas'}],o:[['Recheio do bolo',RECHEIOS]]},
+{id:'k2',cat:'kits',n:'Kit 20 pessoas',d:'Bolo de 2 kg, 100 salgados, 50 doces e 1 refrigerante de 1 L.',s:[{l:'Kit',p:329,i:'serve 20 pessoas'}],o:[['Recheio do bolo',RECHEIOS]]},
 {id:'d1',cat:'doces',n:'Brigadeiro gourmet',s:cento(95,180)},
 {id:'d2',cat:'doces',n:'Beijinho gourmet',s:cento(95,180)},
 {id:'d3',cat:'doces',n:'Ninho com Nutella',s:cento(105,200)},
