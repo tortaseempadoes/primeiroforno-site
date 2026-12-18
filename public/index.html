@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primeiro Forno – bolos, pães, tortas e doces em Manaíra, João Pessoa</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://primeiroforno.com.br/">
+<meta name="theme-color" content="#FBF4EA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Primeiro Forno">
+<meta property="og:title" content="Primeiro Forno – bolos, pães, tortas e doces em Manaíra, João Pessoa">
+<meta property="og:description" content="Feitos em casa pela Dona Cida. Encomendas com 24 horas de antecedência, entrega ou retirada.">
+<meta property="og:url" content="https://primeiroforno.com.br/">
+<meta property="og:locale" content="pt_BR">
+
+<meta name="description" content="Bolos, pães recheados, tortas, kits festa, doces finos e salgados feitos em casa em Manaíra, João Pessoa. Encomendas com 24 horas de antecedência, entrega ou retirada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF4EA,#1E140D);--card:light-dark(#FFFFFF,#2A1D14);--ink:light-dark(#4A2F1B,#F6E9D8);--soft:light-dark(#7A5A40,#CDB49A);--brown:#5A3A22;--sun:#E8743B;--gold:#F2B544;--sea:#2F7F86;--line:light-dark(#EADBC6,#3E2C1F);--tint:light-dark(#F6E3C8,#33241A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Outfit',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;color:var(--ink)}
+a{color:inherit}button,input,select,textarea{font:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--sun);color:#fff;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html{scroll-padding-top:120px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand b{display:block;font-size:20px;line-height:1;letter-spacing:.5px}.brand small{display:block;font-size:11px;letter-spacing:3px;color:var(--soft)}
+.top nav{display:flex;gap:18px;font-weight:500}.top nav a{text-decoration:none}.top nav a:hover{color:var(--sun)}
+.cartbtn{position:relative;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--brown);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px}
+.cartbtn i{font-style:normal;background:var(--sun);color:#fff;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+@media(max-width:820px){.top nav{display:none}}
+</style>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#inicio" aria-label="Primeiro Forno, início">
+<svg width="42" height="42" viewBox="0 0 84 84" aria-hidden="true"><g stroke="#E8743B" stroke-width="5" stroke-linecap="round"><line x1="42" y1="4" x2="42" y2="14"/><line x1="14" y1="16" x2="21" y2="24"/><line x1="70" y1="16" x2="63" y2="24"/><line x1="2" y1="40" x2="10" y2="43"/><line x1="82" y1="40" x2="74" y2="43"/></g><path d="M10 66 A32 32 0 0 1 74 66 Z" fill="#E8743B"/><path d="M25 66 L25 52 A17 17 0 0 1 59 52 L59 66 Z" fill="#5A3A22"/><path d="M32 66 L32 54 A10 10 0 0 1 52 54 L52 66 Z" fill="#F2B544"/><rect x="4" y="68" width="76" height="9" rx="4.5" fill="#5A3A22"/></svg>
+<span><small>PRIMEIRO</small><b>FORNO</b></span>
+</a>
+<nav aria-label="Seções"><a href="#cardapio">Cardápio</a><a href="#como">Como encomendar</a><a href="#entrega">Entrega</a><a href="#contato">Contato</a></nav>
+<button class="cartbtn" id="openCart" type="button" aria-label="Abrir carrinho">Carrinho <i id="cartN">0</i></button>
+</div>
+</header>
+
+<style>
+.hero{background:var(--tint)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding-block:48px}
+.hero h1{font-size:clamp(36px,5.4vw,58px);font-weight:700}
+.hero p{font-size:18px;color:var(--soft);max-width:34ch;margin:16px 0 26px}
+.hero .tag{font-size:16px;font-style:italic;color:var(--sun);font-weight:500;margin:0 0 12px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.scene{width:100%;height:auto;border-radius:28px;background:light-dark(#FFF6E8,#2A1D14)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{order:-1}}
+</style>
+<section class="hero" id="inicio">
+<div class="wrap">
+<div>
+<p class="tag">Onde o sol nasce primeiro, o forno também.</p>
+<h1>Bolos, pães, tortas e doces feitos em casa, em Manaíra</h1>
+<p>Monte seu pedido aqui no site, veja a taxa de entrega do seu bairro e envie tudo pronto pelo WhatsApp da Dona Cida.</p>
+<div class="ctas"><a class="btn" href="#cardapio">Ver o cardápio</a><a class="btn alt" href="#kits">Kits festa</a></div>
+</div>
+<svg class="scene" viewBox="0 0 560 420" role="img" aria-label="Ilustração: o sol nascendo sobre o mar de João Pessoa, com o Farol do Cabo Branco e um forno à lenha com bolo e pães">
+<rect width="560" height="420" fill="none"/>
+<g stroke="#E8743B" stroke-width="10" stroke-linecap="round" opacity=".9"><line x1="280" y1="40" x2="280" y2="78"/><line x1="170" y1="78" x2="192" y2="108"/><line x1="390" y1="78" x2="368" y2="108"/><line x1="100" y1="168" x2="136" y2="182"/><line x1="460" y1="168" x2="424" y2="182"/></g>
+<path d="M130 260 A150 150 0 0 1 430 260 Z" fill="#E8743B"/>
+<path d="M200 260 L200 214 A80 80 0 0 1 360 214 L360 260 Z" fill="#5A3A22"/>
+<path d="M232 260 L232 222 A48 48 0 0 1 328 222 L328 260 Z" fill="#F2B544"/>
+<path d="M248 248 Q280 226 312 248 Q280 260 248 248 Z" fill="#C98A4B"/><path d="M262 242 l7 7 M278 238 l7 7 M294 240 l7 7" stroke="#FFF6E8" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(452 112)"><path d="M14 148 L18 40 L6 40 L10 148 Z" fill="#5A3A22"/><path d="M20 148 L30 36 L18 36 L14 148 Z" fill="#7A4E2E"/><path d="M10 148 L4 40 L-8 36 L2 148 Z" fill="#7A4E2E"/><rect x="0" y="18" width="24" height="18" rx="2" fill="#FFF6E8" stroke="#5A3A22" stroke-width="4"/><path d="M-3 18 L12 4 L27 18 Z" fill="#5A3A22"/></g>
+<rect x="40" y="258" width="480" height="12" rx="6" fill="#5A3A22"/>
+<path d="M60 300 q16 -11 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0" fill="none" stroke="#2F7F86" stroke-width="6" stroke-linecap="round"/>
+<path d="M120 330 q16 -11 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0" fill="none" stroke="#2F7F86" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<g transform="translate(84 196)"><rect x="0" y="22" width="88" height="40" rx="6" fill="#F6C9A8"/><rect x="0" y="22" width="88" height="12" rx="6" fill="#5A3A22"/><rect x="8" y="8" width="72" height="18" rx="6" fill="#FFF6E8"/><circle cx="24" cy="6" r="6" fill="#D9542B"/><circle cx="44" cy="4" r="6" fill="#D9542B"/><circle cx="64" cy="6" r="6" fill="#D9542B"/></g>
+<text x="280" y="388" text-anchor="middle" font-family="Outfit, sans-serif" font-size="18" fill="#7A5A40">João Pessoa · ponto mais oriental das Américas</text>
+</svg>
+</div>
+</section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:-22px auto 0;position:relative}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center}
+.fact svg{flex:none}.fact b{display:block;font-size:16px}.fact span{font-size:14px;color:var(--soft)}
+@media(max-width:820px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap"><div class="facts" id="facts"></div></div>
+
+<style>
+.cats{position:sticky;top:68px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line);margin-top:40px}
+.cats .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.cats a{flex:none;min-height:40px;display:flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:500;font-size:15px}
+.cats a.on{background:var(--brown);border-color:var(--brown);color:#FFF6E8}
+.cat{padding-top:44px}
+.cathead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:18px}
+.cathead h2{font-size:clamp(28px,4vw,40px)}.cathead p{margin:6px 0 0;color:var(--soft);max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph small{z-index:1;position:absolute;left:10px;bottom:8px;font-size:12px;color:#5A3A22;background:#FFF6E8cc;padding:2px 8px;border-radius:999px}
+.cb{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cb h3{font-size:19px;font-weight:600}.cb .d{font-size:14px;color:var(--soft)}
+.sizes{display:flex;flex-wrap:wrap;gap:6px}
+.sizes button{min-height:44px;padding:4px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-align:left;line-height:1.2;font-size:14px}
+.sizes button b{display:block;font-weight:600}
+.sizes button[aria-pressed=true]{border-color:var(--sun);background:light-dark(#FDEBDD,#3A2416)}
+.info{font-size:13px;color:var(--soft)}
+.cb label{font-size:14px;display:flex;flex-direction:column;gap:4px}
+.cb select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font-size:16px}
+.ex label{flex-direction:row;align-items:center;gap:8px}
+.add{display:flex;gap:8px;margin-top:auto;align-items:center}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px}
+.qty button{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer}.qty span{min-width:24px;text-align:center;font-weight:600}
+.go{flex:1;min-height:48px;border:0;border-radius:999px;background:var(--brown);color:#FFF6E8;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.go small{font-weight:400;opacity:.85}.go.ok{background:var(--sea)}
+.note{font-size:13px;background:var(--tint);border-radius:10px;padding:6px 10px}
+</style>
+<nav class="cats" aria-label="Categorias do cardápio"><div class="wrap" id="cats"></div></nav>
+<main class="wrap" id="cardapio">
+<p style="margin:20px 0 0;font-size:13px;color:var(--soft)">Ilustrações provisórias no lugar das fotos. Preços sujeitos a confirmação.</p>
+<div id="menu"></div>
+</main>
+
+<style>
+.band{margin-top:64px;padding-block:56px;background:var(--brown);color:#FFF6E8}
+.band h2{color:#FFF6E8;font-size:clamp(28px,4vw,40px)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px;list-style:none;padding:0}
+.steps li{background:#FFF6E81a;border-radius:20px;padding:18px}
+.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:999px;background:var(--sun);color:#fff;margin-bottom:10px;font-size:18px}
+.steps p{margin:6px 0 0;color:#F1DFC8;font-size:15px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="como">
+<div class="wrap">
+<h2>Como encomendar</h2>
+<ol class="steps">
+<li><b>1</b><strong>Escolha no cardápio</strong><p>Tamanho, sabor e quantidade. Tudo vai para o carrinho.</p></li>
+<li><b>2</b><strong>Entrega ou retirada</strong><p>Escolha o bairro para ver a taxa, ou retire com hora marcada.</p></li>
+<li><b>3</b><strong>Data com 24 h de antecedência</strong><p>As encomendas são feitas na hora, por isso pedimos um dia de prazo.</p></li>
+<li><b>4</b><strong>Envie pelo WhatsApp</strong><p>O pedido vai pronto. A Dona Cida confirma e combina o pagamento.</p></li>
+</ol>
+</div>
+</section>
+
+<style>
+.zones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.zone{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.zone .fee{font-size:30px;font-weight:700;color:var(--sun)}.zone h3{font-size:17px;margin-bottom:6px}
+.zone p{margin:8px 0 0;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.zones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.zones{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap" id="entrega" style="padding-top:56px">
+<h2 style="font-size:clamp(28px,4vw,40px)">Entrega por bairro</h2>
+<p style="color:var(--soft);max-width:62ch">Saímos de Manaíra. Escolha seu bairro no carrinho e a taxa entra sozinha no total. Fora de João Pessoa e Cabedelo, a entrega é combinada pelo WhatsApp. Retirada no local com hora marcada, sem taxa.</p>
+<div class="zones" id="zones"></div>
+</section>
+
+<style>
+.foot{margin-top:64px;background:var(--tint);padding-block:40px}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:24px}
+.foot h3{font-size:16px;margin-bottom:8px}.foot p{margin:0;color:var(--soft);font-size:15px}
+.foot a{color:var(--ink)}
+@media(max-width:820px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="foot" id="contato">
+<div class="wrap">
+<div><h3>Primeiro Forno</h3><p>Doces e salgados feitos em casa pela Dona Cida. Manaíra, João Pessoa (PB).<br>Onde o sol nasce primeiro, o forno também.</p></div>
+<div><h3>Pedidos</h3><p>WhatsApp: <a id="waLink" href="#">(83) 98102-2094</a><br>Encomendas com 24 horas de antecedência.</p></div>
+<div><h3>Redes</h3><p>Instagram: <a href="https://www.instagram.com/primeiroforno/">@primeiroforno</a><br>Site: primeiroforno.com.br</p></div>
+</div>
+</footer>
+
+<style>
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 18px;border-radius:999px;border:0;background:var(--brown);color:#FFF6E8;font-weight:600;cursor:pointer;box-shadow:0 8px 24px #0003}
+.bar.show{display:flex}
+.scrim{position:fixed;inset:0;background:#0006;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);z-index:50;background:var(--bg);transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:22px}.x{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.db{overflow-y:auto;padding:16px 18px;flex:1;display:flex;flex-direction:column;gap:14px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.line .o{grid-column:1/-1;font-size:13px;color:var(--soft)}.line .ctl{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.rm{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px}
+.empty{text-align:center;color:var(--soft);padding:30px 0}
+.f{display:flex;flex-direction:column;gap:10px}
+.f label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
+.f input,.f select,.f textarea{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--sun);background:light-dark(#FDEBDD,#3A2416)}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.sum div{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:3px 0}.sum .t{font-weight:700;font-size:18px;border-top:1px solid var(--line);margin-top:4px;padding-top:8px}
+.err{color:#C2410C;font-size:14px;min-height:20px}
+.send{min-height:54px;border-radius:999px;background:#1F8F4E;color:#fff;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}
+.send[aria-disabled=true]{opacity:.6}
+.small{font-size:13px;color:var(--soft)}
+</style>
+<button class="bar" id="bar" type="button"><span id="barN">0 itens</span><span>Ver carrinho · <span id="barT">R$ 0,00</span></span></button>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Carrinho">
+<div class="dh"><h2>Seu pedido</h2><button class="x" id="closeCart" type="button" aria-label="Fechar carrinho">×</button></div>
+<div class="db">
+<div id="lines"></div>
+<form class="f" id="form" novalidate>
+<label>Seu nome<input id="nome" autocomplete="name"></label>
+<label>Seu WhatsApp<input id="fone" inputmode="tel" autocomplete="tel" placeholder="(83) 9 0000-0000"></label>
+<div><span style="font-size:14px;font-weight:500">Como quer receber?</span>
+<div class="seg" id="modo" role="group" aria-label="Forma de recebimento"><button type="button" data-v="Entrega" aria-pressed="true">Entrega</button><button type="button" data-v="Retirada" aria-pressed="false">Retirada</button></div></div>
+<div id="endL" class="f">
+<label>Bairro<select id="bairro"><option value="">Escolha o bairro</option></select></label>
+<label>Rua<input id="rua" autocomplete="address-line1"></label>
+<div class="two"><label>Número<input id="num" inputmode="numeric"></label><label>Complemento<input id="comp"></label></div>
+<label>Ponto de referência<input id="ref"></label>
+</div>
+<p class="small" id="retInfo" hidden>Retirada em Manaíra, com hora marcada. O endereço é enviado depois da confirmação do pedido.</p>
+<div class="two"><label>Data<input id="data" type="date"></label><label>Horário<input id="hora" type="time"></label></div>
+<label>Observações<textarea id="obs" rows="2" placeholder="Ex.: nome no bolo, tema da decoração"></textarea></label>
+<div class="sum"><div><span>Produtos</span><span id="sumP">R$ 0,00</span></div><div><span id="feeL">Entrega</span><span id="feeV">escolha o bairro</span></div><div class="t"><span>Total</span><span id="sumT">R$ 0,00</span></div></div>
+<p class="err" id="err" role="alert"></p>
+<a class="send" id="send" href="#" aria-disabled="true">Enviar pedido pelo WhatsApp</a>
+<p class="small">Encomendas com no mínimo 24 horas de antecedência. O pagamento é combinado pelo WhatsApp.</p>
+</form>
+</div>
+</aside>
+
+<script>
+{
+const WA='5583981022094';
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+// Ilustrações provisórias (trocar por fotos)
+const IL={
+bolo:`<svg width="150" height="120" viewBox="0 0 150 120" aria-hidden="true"><rect x="25" y="52" width="100" height="50" rx="8" fill="#F6C9A8"/><rect x="25" y="52" width="100" height="14" rx="7" fill="#5A3A22"/><rect x="33" y="34" width="84" height="22" rx="8" fill="#FFF6E8"/><circle cx="52" cy="32" r="7" fill="#D9542B"/><circle cx="75" cy="29" r="7" fill="#D9542B"/><circle cx="98" cy="32" r="7" fill="#D9542B"/><rect x="15" y="102" width="120" height="8" rx="4" fill="#5A3A22"/></svg>`,
+caseiro:`<svg width="150" height="120" viewBox="0 0 150 120" aria-hidden="true"><path d="M30 98 L38 52 Q75 30 112 52 L120 98 Z" fill="#E8A15C"/><path d="M36 60 Q75 36 114 60 Q112 70 100 66 Q88 74 75 66 Q62 74 50 66 Q40 72 36 60 Z" fill="#5A3A22"/><rect x="18" y="98" width="114" height="8" rx="4" fill="#5A3A22"/></svg>`,
+pao:`<svg width="150" height="120" viewBox="0 0 150 120" aria-hidden="true"><path d="M20 84 Q22 44 75 40 Q128 44 130 84 Q75 100 20 84 Z" fill="#C98A4B"/><path d="M48 52 l10 14 M70 48 l10 14 M92 50 l10 14" stroke="#FFF6E8" stroke-width="5" stroke-linecap="round"/><rect x="14" y="92" width="122" height="8" rx="4" fill="#5A3A22"/></svg>`,
+torta:`<svg width="150" height="120" viewBox="0 0 150 120" aria-hidden="true"><ellipse cx="75" cy="78" rx="58" ry="20" fill="#C98A4B"/><ellipse cx="75" cy="70" rx="58" ry="20" fill="#F2B544"/><path d="M40 66 Q58 58 75 66 Q92 74 110 66" stroke="#5A3A22" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M75 70 L133 70 L128 82 L80 82 Z" fill="#FFF6E8" opacity=".7"/></svg>`,
+kit:`<svg width="150" height="120" viewBox="0 0 150 120" aria-hidden="true"><rect x="30" y="50" width="90" height="52" rx="6" fill="#E8743B"/><rect x="24" y="40" width="102" height="16" rx="5" fill="#D9542B"/><rect x="69" y="40" width="12" height="62" fill="#F2B544"/><path d="M75 40 Q58 18 48 30 Q44 42 75 40 Q106 42 102 30 Q92 18 75 40 Z" fill="#F2B544"/></svg>`,
+doce:`<svg width="150" height="120" viewBox="0 0 150 120" aria-hidden="true"><g><path d="M26 74 L34 98 L58 98 L66 74 Z" fill="#E8743B"/><circle cx="46" cy="66" r="16" fill="#5A3A22"/><path d="M84 74 L92 98 L116 98 L124 74 Z" fill="#F2B544"/><circle cx="104" cy="66" r="16" fill="#FFF6E8" stroke="#E0CDB4" stroke-width="2"/><circle cx="40" cy="60" r="2" fill="#F2B544"/><circle cx="50" cy="56" r="2" fill="#F2B544"/><circle cx="98" cy="60" r="2" fill="#C98A4B"/><circle cx="108" cy="57" r="2" fill="#C98A4B"/></g></svg>`,
+salgado:`<svg width="150" height="120" viewBox="0 0 150 120" aria-hidden="true"><path d="M48 100 Q24 100 30 76 Q38 48 52 34 Q66 48 74 76 Q80 100 56 100 Z" fill="#D9893F"/><circle cx="104" cy="80" r="20" fill="#E6A24F"/><circle cx="98" cy="74" r="2.5" fill="#B5712C"/><circle cx="110" cy="84" r="2.5" fill="#B5712C"/><circle cx="104" cy="88" r="2" fill="#B5712C"/><rect x="18" y="100" width="114" height="8" rx="4" fill="#5A3A22"/></svg>`
+};
+const BG={bolo:'#FDE3D3',caseiro:'#FBE7CC',pao:'#F6DFC4',torta:'#FFF0C9',kit:'#FCDCCB',doce:'#F7E2D6',salgado:'#FBE6C8'};
+
+const CATS=[
+{id:'bolos-festa',n:'Bolos de festa',d:'Recheados e decorados, vendidos por quilo. Decoração personalizada com tema, nome e idade.',il:'bolo'},
+{id:'bolos-caseiros',n:'Bolos caseiros',d:'O bolo da tarde, com cobertura generosa.',il:'caseiro'},
+{id:'paes',n:'Pães recheados',d:'Pães caseiros recheados, em dois tamanhos.',il:'pao'},
+{id:'tortas',n:'Tortas salgadas',d:'Quiche e empadão, sempre inteiros.',il:'torta'},
+{id:'kits',n:'Kits festa',d:'Bolo, salgados, doces e refrigerante num pedido só.',il:'kit'},
+{id:'doces',n:'Doces finos',d:'Vendidos por meio cento ou cento. Pode misturar sabores, com mínimo de 25 de cada tipo.',il:'doce'},
+{id:'salgados',n:'Salgados',d:'Salgados de festa por meio cento ou cento. Pode misturar, com mínimo de 25 de cada tipo.',il:'salgado'}];
+const KG=[{l:'1 kg',p:120,i:'cerca de 10 fatias'},{l:'1,5 kg',p:180,i:'cerca de 15 fatias'},{l:'2 kg',p:240,i:'cerca de 20 fatias'},{l:'3 kg',p:360,i:'cerca de 30 fatias'}];
+const DECOR=[['Decoração personalizada (a partir de)',30]];
+const CASEIRO=[{l:'Pequeno',p:55,i:'8 a 10 fatias'},{l:'Grande',p:95,i:'15 a 20 fatias'}];
+const PAO=[{l:'Pequeno',p:65,i:'cerca de 6 fatias'},{l:'Grande',p:100,i:'cerca de 10 fatias'}];
+const cento=(m,c)=>[{l:'Meio cento',p:m,i:'50 unidades'},{l:'Cento',p:c,i:'100 unidades'}];
+const P=[
+{id:'f1',cat:'bolos-festa',n:'Chocolate com maracujá',d:'Massa de chocolate com recheio de maracujá.',s:KG,x:DECOR},
+{id:'f2',cat:'bolos-festa',n:'Ninho com morango',d:'Recheio de creme de leite Ninho com morangos.',s:KG,x:DECOR},
+{id:'c1',cat:'bolos-caseiros',n:'Cenoura com cobertura de chocolate',s:CASEIRO},
+{id:'c2',cat:'bolos-caseiros',n:'Laranja com cobertura de laranja',s:CASEIRO},
+{id:'p1',cat:'paes',n:'Pão italiano recheado',s:PAO},
+{id:'p2',cat:'paes',n:'Pão de calabresa',s:PAO},
+{id:'t1',cat:'tortas',n:'Quiche de alho-poró',s:[{l:'18 cm',p:75,i:'6 fatias'},{l:'20 cm',p:90,i:'8 fatias'},{l:'26 cm',p:150,i:'12 a 15 fatias'}]},
+{id:'t2',cat:'tortas',n:'Empadão de frango',s:[{l:'18 cm',p:70,i:'6 a 8 fatias'},{l:'20 cm',p:85,i:'8 a 10 fatias'},{l:'26 cm',p:135,i:'12 a 15 fatias'}]},
+{id:'k1',cat:'kits',n:'Kit 10 pessoas',d:'Bolo de 1 kg, 50 salgados, 30 doces e 1 refrigerante de 1 L.',s:[{l:'Kit',p:189,i:'serve 10 pessoas'}],o:[['Sabor do bolo',['Chocolate com maracujá','Ninho com morango']]]},
+{id:'k2',cat:'kits',n:'Kit 20 pessoas',d:'Bolo de 2 kg, 100 salgados, 50 doces e 1 refrigerante de 1 L.',s:[{l:'Kit',p:329,i:'serve 20 pessoas'}],o:[['Sabor do bolo',['Chocolate com maracujá','Ninho com morango']]]},
+{id:'d1',cat:'doces',n:'Brigadeiro gourmet',s:cento(95,180)},
+{id:'d2',cat:'doces',n:'Beijinho gourmet',s:cento(95,180)},
+{id:'d3',cat:'doces',n:'Ninho com Nutella',s:cento(105,200)},
+{id:'d4',cat:'doces',n:'Olho de sogra',s:cento(105,200)},
+{id:'d5',cat:'doces',n:'Surpresa de uva',s:cento(115,220)},
+{id:'d6',cat:'doces',n:'Camafeu',s:cento(145,280)},
+{id:'d7',cat:'doces',n:'Brigadeiro de pistache',s:cento(145,280)},
+{id:'s1',cat:'salgados',n:'Coxinha de frango',s:cento(60,110)},
+{id:'s2',cat:'salgados',n:'Bolinha de queijo',s:cento(60,110)},
+{id:'s3',cat:'salgados',n:'Risole de carne',s:cento(60,110)},
+{id:'s4',cat:'salgados',n:'Quibe',s:cento(60,110)},
+{id:'s5',cat:'salgados',n:'Enroladinho de salsicha',s:cento(60,110)},
+{id:'s6',cat:'salgados',n:'Empadinha de frango',s:cento(75,140)}];
+const ZONAS=[
+{z:'Zona 1',km:'até 3 km',v:8,b:['Manaíra','Aeroclube','Jardim Oceania','Tambaú','São José','João Agripino']},
+{z:'Zona 2',km:'3 a 6 km',v:12,b:['Bessa','Cabo Branco','Brisamar','Miramar','Tambauzinho','Pedro Gondim','Expedicionários','Bairro dos Estados','Ipês','Treze de Maio','Intermares (Cabedelo)']},
+{z:'Zona 3',km:'6 a 10 km',v:18,b:['Centro','Tambiá','Torre','Jaguaribe','Varadouro','Roger','Mandacaru','Padre Zé','Alto do Céu','Castelo Branco','Bancários','Jardim Cidade Universitária','Anatólia','Jardim São Paulo','Água Fria','Altiplano','Portal do Sol','Penha','Ponta do Seixas','Camboinha (Cabedelo)','Ponta de Campina (Cabedelo)']},
+{z:'Zona 4',km:'acima de 10 km',v:25,b:['Mangabeira','Valentina','Ernesto Geisel','José Américo','Cruz das Armas','Oitizeiro','Cristo Redentor','Funcionários','Ernani Sátiro','Bairro das Indústrias','Alto do Mateus','Ilha do Bispo','Costa do Sol','Muçumagro','Gramame','Paratibe','Cuiá','Cidade dos Colibris','Distrito Industrial','Grotão','Esplanada','Costa e Silva','Varjão','Rangel','Cabedelo (Centro e Poço)']}];
+const FEE={};ZONAS.forEach(z=>z.b.forEach(b=>FEE[b]=z.v));
+
+// faixa de destaques
+const ico=p=>`<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#E8743B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+$('facts').innerHTML=[
+[ico('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),'Encomenda com 24 h','Feito no dia, para você'],
+[ico('<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'),'Entrega por bairro','De R$ 8 a R$ 25'],
+[ico('<path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'),'Retirada em Manaíra','Com hora marcada'],
+[ico('<path d="M4 20h16M6 20V11a6 6 0 0 1 12 0v9"/><path d="M10 20v-5a2 2 0 0 1 4 0v5"/>'),'Feito em casa','Receitas da Dona Cida']
+].map(([i,b,s])=>`<div class="fact">${i}<div><b>${b}</b><span>${s}</span></div></div>`).join('');
+
+$('zones').innerHTML=ZONAS.map(z=>`<div class="zone"><h3>${z.z} · ${z.km}</h3><div class="fee">${brl(z.v)}</div><p>${z.b.join(', ')}</p></div>`).join('');
+$('bairro').innerHTML='<option value="">Escolha o bairro</option>'+ZONAS.map(z=>`<optgroup label="${z.z} · ${brl(z.v)}">${z.b.map(b=>`<option>${esc(b)}</option>`).join('')}</optgroup>`).join('')+'<option value="Outro">Outro bairro ou cidade (a combinar)</option>';
+$('waLink').href='https://wa.me/'+WA;
+
+// cardápio
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const sel={};P.forEach(p=>sel[p.id]={s:0,q:1,o:(p.o||[]).map(()=>0),x:(p.x||[]).map(()=>false)});
+$('cats').innerHTML=CATS.map(c=>`<a href="#${c.id}" data-c="${c.id}">${c.n}</a>`).join('');
+const card=p=>{const c=CATS.find(c=>c.id==p.cat),one=p.s.length==1;return `<article class="card" data-id="${p.id}">
+<div class="ph" style="background:${BG[c.il]}">${IL[c.il]}<small>foto em breve</small></div>
+<div class="cb"><h3>${esc(p.n)}</h3>${p.d?`<div class="d">${esc(p.d)}</div>`:''}
+${one?`<div class="info"><b style="font-size:20px;color:var(--ink)">${brl(p.s[0].p)}</b> · ${esc(p.s[0].i)}</div>`:`<div class="sizes" role="group" aria-label="Tamanho">${p.s.map((s,i)=>`<button type="button" data-s="${i}" aria-pressed="${i==0}"><b>${s.l}</b>${brl(s.p)}</button>`).join('')}</div><div class="info">${esc(p.s[0].i)}</div>`}
+${(p.o||[]).map((o,k)=>`<label>${o[0]}<select data-o="${k}">${o[1].map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>`).join('')}
+${p.x?`<div class="ex">${p.x.map((x,k)=>`<label><input type="checkbox" data-x="${k}"> ${x[0]} ${brl(x[1])}</label>`).join('')}</div>`:''}
+<div class="add"><div class="qty"><button type="button" data-q="-1" aria-label="Diminuir quantidade">−</button><span>1</span><button type="button" data-q="1" aria-label="Aumentar quantidade">+</button></div><button type="button" class="go">Adicionar<small>${brl(p.s[0].p)}</small></button></div>
+</div></article>`};
+$('menu').innerHTML=CATS.map(c=>`<section class="cat" id="${c.id}"${c.id=='kits'?' aria-label="Kits festa"':''}><div class="cathead"><div><h2>${c.n}</h2><p>${c.d}</p></div></div><div class="grid">${P.filter(p=>p.cat==c.id).map(card).join('')}</div></section>`).join('');
+
+const unit=(p,st)=>p.s[st.s].p+(p.x||[]).reduce((a,x,k)=>a+(st.x[k]?x[1]:0),0);
+const refresh=el=>{const p=byId[el.dataset.id],st=sel[p.id];el.querySelector('.qty span').textContent=st.q;el.querySelector('.go').innerHTML='Adicionar<small>'+brl(unit(p,st)*st.q)+'</small>';const inf=el.querySelector('.info');if(inf&&p.s.length>1)inf.textContent=p.s[st.s].i;el.querySelectorAll('.sizes button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==st.s))};
+$('menu').addEventListener('click',e=>{const el=e.target.closest('.card'),b=e.target.closest('button');if(!el||!b)return;const p=byId[el.dataset.id],st=sel[p.id];
+ if(b.dataset.s!=null)st.s=+b.dataset.s;
+ else if(b.dataset.q)st.q=Math.max(1,Math.min(50,st.q+ +b.dataset.q));
+ else if(b.classList.contains('go')){addItem(p,st);b.classList.add('ok');b.textContent='Adicionado ✓';setTimeout(()=>{b.classList.remove('ok');st.q=1;refresh(el)},1200);return}
+ refresh(el)});
+$('menu').addEventListener('change',e=>{const el=e.target.closest('.card');if(!el)return;const st=sel[el.dataset.id],t=e.target;if(t.dataset.o!=null)st.o[+t.dataset.o]=t.selectedIndex;if(t.dataset.x!=null)st.x[+t.dataset.x]=t.checked;refresh(el)});
+
+// carrinho
+let cart=[];try{cart=JSON.parse(localStorage.getItem('pf_cart_v1')||'[]').filter(l=>byId[l.id])}catch(e){}
+const save=()=>{try{localStorage.setItem('pf_cart_v1',JSON.stringify(cart))}catch(e){}};
+const desc=l=>{const p=byId[l.id],parts=[];if(p.s.length>1)parts.push(p.s[l.s].l);(p.o||[]).forEach((o,k)=>parts.push(o[0]+': '+o[1][l.o[k]]));const xs=(p.x||[]).filter((x,k)=>l.x[k]).map(x=>x[0].replace(' (a partir de)',''));if(xs.length)parts.push(xs.join(', '));return parts.join(' · ')};
+const lineP=l=>{const p=byId[l.id];return p.s[l.s].p+(p.x||[]).reduce((a,x,k)=>a+(l.x[k]?x[1]:0),0)};
+function addItem(p,st){const l={id:p.id,s:st.s,o:[...st.o],x:[...st.x],q:st.q};const k=JSON.stringify([l.id,l.s,l.o,l.x]);const f=cart.find(c=>JSON.stringify([c.id,c.s,c.o,c.x])==k);if(f)f.q+=l.q;else cart.push(l);save();render()}
+const total=()=>cart.reduce((a,l)=>a+lineP(l)*l.q,0);
+let modo='Entrega';
+const fee=()=>{if(modo=='Retirada')return{v:0,t:'sem taxa (retirada)'};const b=$('bairro').value;if(!b)return{v:null,t:'escolha o bairro'};if(b=='Outro')return{v:null,t:'a combinar'};return{v:FEE[b],t:brl(FEE[b])}};
+function render(){const n=cart.reduce((a,l)=>a+l.q,0),t=total();
+ $('cartN').textContent=n;$('barN').textContent=n+(n==1?' item':' itens');$('barT').textContent=brl(t);$('bar').classList.toggle('show',n>0&&!$('drawer').classList.contains('on'));
+ $('lines').innerHTML=cart.length?cart.map((l,i)=>`<div class="line"><b>${esc(byId[l.id].n)}</b><span>${brl(lineP(l)*l.q)}</span><span class="o">${esc(desc(l))}</span><div class="ctl"><div class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="Diminuir">−</button><span>${l.q}</span><button type="button" data-i="${i}" data-d="1" aria-label="Aumentar">+</button></div><button type="button" class="rm" data-r="${i}">Remover</button></div></div>`).join(''):'<div class="empty">Seu carrinho está vazio.<br>Escolha seus favoritos no cardápio.</div>';
+ upd()}
+$('lines').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r!=null)cart.splice(+b.dataset.r,1);else{const l=cart[+b.dataset.i];l.q=Math.max(1,l.q+ +b.dataset.d)}save();render()});
+
+$('modo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;modo=b.dataset.v;$('modo').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('endL').hidden=modo!='Entrega';$('retInfo').hidden=modo!='Retirada';upd()});
+const pad=n=>String(n).padStart(2,'0');const now=new Date(),min=new Date(now.getTime()+24*3600e3);
+const minD=`${min.getFullYear()}-${pad(min.getMonth()+1)}-${pad(min.getDate())}`;$('data').min=minD;
+const AF=['nome','fone','bairro','rua','num','comp','ref'];
+try{const f=JSON.parse(localStorage.getItem('pf_form_v1')||'{}');AF.forEach(k=>{if(f[k])$(k).value=f[k]})}catch(e){}
+const saveF=()=>{try{localStorage.setItem('pf_form_v1',JSON.stringify(Object.fromEntries(AF.map(k=>[k,$(k).value]))))}catch(e){}};
+const fmtD=v=>{const[a,m,d]=v.split('-');return `${d}/${m}/${a}`};
+function check(){if(!cart.length)return 'Adicione pelo menos um produto ao carrinho.';if(!$('nome').value.trim())return 'Informe seu nome.';if($('fone').value.replace(/\D/g,'').length<10)return 'Informe seu WhatsApp com DDD.';
+ if(modo=='Entrega'){if(!$('bairro').value)return 'Escolha o bairro de entrega.';if(!$('rua').value.trim()||!$('num').value.trim())return 'Informe a rua e o número.'}
+ if(!$('data').value)return 'Escolha a data da encomenda.';
+ const when=new Date($('data').value+'T'+($('hora').value||'23:59'));if(when-new Date()<24*3600e3)return 'As encomendas precisam de pelo menos 24 horas de antecedência.';return ''}
+function msg(){const L=['Olá! Gostaria de fazer uma encomenda pelo site da Primeiro Forno:',''];cart.forEach(l=>{const ds=desc(l);L.push(`• ${l.q}x ${byId[l.id].n}${ds?' – '+ds:''} — ${brl(lineP(l)*l.q)}`)});
+ const f=fee();L.push('',`Produtos: ${brl(total())}`);if(modo=='Entrega')L.push(`Taxa de entrega (${$('bairro').value}): ${f.v==null?'a combinar':brl(f.v)}`);
+ L.push(`*Total: ${brl(total()+(f.v||0))}*${modo=='Entrega'&&f.v==null?' + taxa de entrega':''}`,'',`Nome: ${$('nome').value.trim()}`,`WhatsApp: ${$('fone').value.trim()}`,`Recebimento: ${modo}`);
+ if(modo=='Entrega')L.push(`Endereço: ${$('rua').value.trim()}, nº ${$('num').value.trim()}${$('comp').value.trim()?' – '+$('comp').value.trim():''} – ${$('bairro').value}${$('ref').value.trim()?' (ref.: '+$('ref').value.trim()+')':''}`);
+ L.push(`Data: ${fmtD($('data').value)}${$('hora').value?' às '+$('hora').value:''}`);if($('obs').value.trim())L.push(`Observações: ${$('obs').value.trim()}`);
+ if(cart.some(l=>byId[l.id].x&&l.x.some(Boolean)))L.push('','(Decoração personalizada: valor final a confirmar.)');return L.join('\n')}
+function upd(){const f=fee(),p=total();$('sumP').textContent=brl(p);$('feeL').textContent=modo=='Entrega'&&$('bairro').value&&$('bairro').value!='Outro'?'Entrega ('+$('bairro').value+')':'Entrega';$('feeV').textContent=f.t;$('sumT').textContent=brl(p+(f.v||0))+(modo=='Entrega'&&f.v==null?' + entrega':'');
+ const ok=!check();$('send').setAttribute('aria-disabled',!ok);$('send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(ok?msg():'')}
+$('form').addEventListener('input',()=>{$('err').textContent='';saveF();upd()});
+$('form').addEventListener('change',()=>{saveF();upd()});
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('send').addEventListener('click',e=>{const m=check();if(m){e.preventDefault();$('err').textContent=m}});
+
+const open=v=>{$('drawer').classList.toggle('on',v);$('scrim').classList.toggle('on',v);$('drawer').setAttribute('aria-hidden',!v);document.body.style.overflow=v?'hidden':'';if(v)$('closeCart').focus();render()};
+$('openCart').onclick=()=>open(true);$('bar').onclick=()=>open(true);$('closeCart').onclick=()=>open(false);$('scrim').onclick=()=>open(false);
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('drawer').classList.contains('on'))open(false)});
+
+const links=[...document.querySelectorAll('#cats a')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.c==en.target.id))}}),{rootMargin:'-140px 0px -60% 0px'});
+document.querySelectorAll('.cat').forEach(s=>io.observe(s));
+render();
+}
+</script>
+
+</body>
+</html>
