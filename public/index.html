@@ -380,8 +380,8 @@ dialog.conf::backdrop{background:#0008}
 /* ===== Configuração: o que depende da Dona Cida =====
    Quando ela definir, é só preencher aqui. Itens vazios não aparecem no site. */
 const WA='5583981022094';
-const HORARIO='';            // ex.: 'Segunda a sábado, das 9h às 18h'
-const HORA_MIN='', HORA_MAX='';// ex.: '09:00', '18:00' — valida o horário do pedido
+const HORARIO='das 9h às 18h';            // ex.: 'Segunda a sábado, das 9h às 18h'
+const HORA_MIN='09:00', HORA_MAX='18:00';// ex.: '09:00', '18:00' — valida o horário do pedido
 const PAGAMENTO=['Pix','Cartão (débito ou crédito)','Dinheiro']; // confirmar com a Dona Cida
 const POLITICA='Bolos de festa e doces finos: sinal de 50% na encomenda e 50% na entrega ou retirada. Os demais produtos são pagos no momento da encomenda. Em caso de cancelamento, o valor do sinal não é devolvido.';
 const SINAL=l=>l.id=='f1'||l.id=='mix-doces'; // itens com sinal de 50%
@@ -457,7 +457,7 @@ $('facts').innerHTML=[
 ].map(([i,b,s])=>`<div class="fact">${i}<div><b>${b}</b><span>${s}</span></div></div>`).join('');
 if(DEPOIMENTOS.length){$('depoimentos').hidden=false;$('depos').innerHTML=DEPOIMENTOS.map(d=>`<blockquote>“${esc(d.t)}”<cite>${esc(d.n)} · ${esc(d.b)}</cite></blockquote>`).join('');$('festas').textContent=FESTAS}
 if(QUEM_FAZ.foto&&QUEM_FAZ.texto){$('quem-faz').hidden=false;$('whoImg').src=QUEM_FAZ.foto;$('whoTxt').innerHTML=QUEM_FAZ.texto.split('\n').map(t=>`<p style="font-size:18px;color:var(--soft)">${esc(t)}</p>`).join('')}
-if(HORARIO){$('horFoot').hidden=$('horRet').hidden=false;$('horFoot').textContent='Atendimento: '+HORARIO;$('horRet').textContent='Horários: '+HORARIO}
+if(HORARIO){$('horFoot').hidden=$('horRet').hidden=false;$('horFoot').textContent='Atendimento: '+HORARIO+'.';$('horRet').textContent='Retirada '+HORARIO+'.'}
 if(MAPS_LINK){$('mapsFoot').hidden=false;$('mapsFoot').innerHTML=`<a href="${esc(MAPS_LINK)}" target="_blank" rel="noopener">Ver no Google Maps</a>`}
 $('zones').innerHTML=ZONAS.map(z=>`<div class="zone"><h3>${z.z} · ${z.km}</h3><div class="fee">${brl(z.v)}</div><p>${z.b.join(', ')}</p></div>`).join('');
 $('bairro').innerHTML='<option value="">Escolha o bairro</option>'+ZONAS.map(z=>`<optgroup label="${z.z} · ${brl(z.v)}">${z.b.map(b=>`<option>${esc(b)}</option>`).join('')}</optgroup>`).join('')+'<option value="Outro">Outro bairro ou cidade (taxa a combinar)</option>';
@@ -476,6 +476,7 @@ const FAQ=[
 ['Como misturo sabores de docinhos e salgados?','Em Doces finos e Salgados, escolha uma bandeja de 50 ou 100 unidades e use o + de cada sabor. Cada sabor entra de 25 em 25.'],
 ['Como funciona o pagamento?',POLITICA?POLITICA+' A forma de pagamento é escolhida no carrinho.':'A forma de pagamento é escolhida no carrinho e confirmada pela Dona Cida no WhatsApp, junto com o pedido.'],
 ['E se eu precisar cancelar?','Em caso de cancelamento, o valor do sinal (50% dos bolos de festa e doces finos) não é devolvido, porque os ingredientes são comprados e separados para o seu pedido.'],
+['Qual o horário de atendimento?','Atendemos e fazemos entregas e retiradas das 9h às 18h.'],
 ['Onde fica a retirada?','Em Manaíra, com hora marcada e sem taxa. O endereço exato é enviado pelo WhatsApp depois da confirmação do pedido.']];
 $('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
@@ -609,7 +610,7 @@ function errors(){const E={};const d=$('fone').value.replace(/\D/g,'');
  if(!d)E.fone='Informe seu WhatsApp.';else if(d.length!=11||d[2]!='9'||+d.slice(0,2)<11||d[1]=='0')E.fone='Use DDD + número com 9 dígitos, ex.: (83) 98102-2094.';
  if(modo=='Entrega'){if(!$('bairro').value)E.bairro='Escolha o bairro de entrega.';if(!$('rua').value.trim())E.rua='Informe a rua.';if(!$('num').value.trim())E.num='Informe o número.'}
  if(!$('data').value||!$('hora').value)E.data='Escolha a data e o horário.';
- else{const w=new Date($('data').value+'T'+$('hora').value);if(isNaN(w)||w-new Date()<24*3600e3)E.data='Escolha um horário com pelo menos 24 horas a partir de agora.';else if(HORA_MIN&&$('hora').value<HORA_MIN||HORA_MAX&&$('hora').value>HORA_MAX)E.data=`Atendemos das ${HORA_MIN} às ${HORA_MAX}.`}
+ else{const w=new Date($('data').value+'T'+$('hora').value);if(isNaN(w)||w-new Date()<24*3600e3)E.data='Escolha um horário com pelo menos 24 horas a partir de agora.';else if(HORA_MIN&&$('hora').value<HORA_MIN||HORA_MAX&&$('hora').value>HORA_MAX)E.data=`Escolha um horário entre ${HORA_MIN} e ${HORA_MAX}.`}
  if(!$('pag').value)E.pag='Escolha a forma de pagamento.';return E}
 const LBL={nome:'nome',fone:'WhatsApp',bairro:'bairro',rua:'rua',num:'número',data:'data e horário',pag:'pagamento'};
 function showErr(){const E=errors();['nome','fone','bairro','rua','num','data','pag'].forEach(k=>{const show=(tried||touched.has(k))&&E[k];$('e-'+k).textContent=show?E[k]:'';const inp=k=='data'?[$('data'),$('hora')]:[$(k)];inp.forEach(i=>i.setAttribute('aria-invalid',!!show))});return E}
