@@ -13,6 +13,7 @@
 <meta property="og:description" content="Feitos em casa pela Dona Cida. Encomendas com 24 horas de antecedência, entrega ou retirada.">
 <meta property="og:url" content="https://primeiroforno.com.br/">
 <meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://primeiroforno.com.br/img/01-bolo-de-festa-1.jpg">
 
 <meta name="description" content="Bolos, pães recheados, tortas, kits festa, doces finos e salgados feitos em casa em Manaíra, João Pessoa. Encomendas com 24 horas de antecedência, entrega ou retirada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -109,7 +110,12 @@ html{scroll-padding-top:120px}
 .cathead h2{font-size:clamp(28px,4vw,40px)}.cathead p{margin:6px 0 0;color:var(--soft);max-width:60ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-.ph{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.ph{aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph img[hidden]{display:none}
+.dots{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;z-index:1}
+.dots button{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:#ffffff88;padding:0;cursor:pointer;box-shadow:0 1px 3px #0004}
+.dots button[aria-pressed=true]{background:#E8743B}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph small{z-index:1;position:absolute;left:10px;bottom:8px;font-size:12px;color:#5A3A22;background:#FFF6E8cc;padding:2px 8px;border-radius:999px}
 .cb{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -318,11 +324,17 @@ $('bairro').innerHTML='<option value="">Escolha o bairro</option>'+ZONAS.map(z=>
 $('waLink').href='https://wa.me/'+WA;
 
 // cardápio
+const FOTO={f1:['01-bolo-de-festa-1','01-bolo-de-festa-2','01-bolo-de-festa-3'],c1:'02-bolo-cenoura-com-cobertura-de-chocolate',c2:'03-bolo-laranja-com-cobertura-de-laranja',p1:'04-pao-italiano-recheado',p2:'05-pao-de-calabresa',t1:'06-quiche-de-alho-poro',t2:'07-empadao-de-frango',k1:'08-kit-10-pessoas',k2:'09-kit-20-pessoas',d1:'10-brigadeiro-gourmet',d2:'11-beijinho-gourmet',d3:'12-ninho-com-nutella',d4:'13-olho-de-sogra',d5:'14-surpresa-de-uva',d6:'15-camafeu',d7:'16-brigadeiro-de-pistache',s1:'17-coxinha-de-frango',s2:'18-bolinha-de-queijo',s3:'19-risole-de-carne',s4:'20-quibe',s5:'21-enroladinho-de-salsicha',s6:'22-empadinha-de-frango'};
+const REAL={f1:1};
+const fotoHTML=(p,c)=>{let f=FOTO[p.id];if(!f)return `${IL[c.il]}<small>foto em breve</small>`;f=[].concat(f);
+return f.map((n,i)=>`<img src="img/${n}.jpg" alt="${esc(p.n)}${f.length>1?' – foto '+(i+1):''}" loading="lazy" width="800" height="800"${i?' hidden':''}>`).join('')
++(f.length>1?`<div class="dots">${f.map((n,i)=>`<button type="button" data-f="${i}" aria-label="Foto ${i+1}" aria-pressed="${i==0}"></button>`).join('')}</div>`:'')
++(REAL[p.id]?'':'<small>foto ilustrativa</small>')};
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const sel={};P.forEach(p=>sel[p.id]={s:0,q:1,o:(p.o||[]).map(()=>0),x:(p.x||[]).map(()=>false)});
 $('cats').innerHTML=CATS.map(c=>`<a href="#${c.id}" data-c="${c.id}">${c.n}</a>`).join('');
 const card=p=>{const c=CATS.find(c=>c.id==p.cat),one=p.s.length==1;return `<article class="card" data-id="${p.id}">
-<div class="ph" style="background:${BG[c.il]}">${IL[c.il]}<small>foto em breve</small></div>
+<div class="ph" style="background:${BG[c.il]}">${fotoHTML(p,c)}</div>
 <div class="cb"><h3>${esc(p.n)}</h3>${p.d?`<div class="d">${esc(p.d)}</div>`:''}
 ${one?`<div class="info"><b style="font-size:20px;color:var(--ink)">${brl(p.s[0].p)}</b> · ${esc(p.s[0].i)}</div>`:`<div class="sizes" role="group" aria-label="Tamanho">${p.s.map((s,i)=>`<button type="button" data-s="${i}" aria-pressed="${i==0}"><b>${s.l}</b>${brl(s.p)}</button>`).join('')}</div><div class="info">${esc(p.s[0].i)}</div>`}
 ${(p.o||[]).map((o,k)=>`<label>${o[0]}<select data-o="${k}">${o[1].map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>`).join('')}
@@ -333,7 +345,7 @@ $('menu').innerHTML=CATS.map(c=>`<section class="cat" id="${c.id}"${c.id=='kits'
 
 const unit=(p,st)=>p.s[st.s].p+(p.x||[]).reduce((a,x,k)=>a+(st.x[k]?x[1]:0),0);
 const refresh=el=>{const p=byId[el.dataset.id],st=sel[p.id];el.querySelector('.qty span').textContent=st.q;el.querySelector('.go').innerHTML='Adicionar<small>'+brl(unit(p,st)*st.q)+'</small>';const inf=el.querySelector('.info');if(inf&&p.s.length>1)inf.textContent=p.s[st.s].i;el.querySelectorAll('.sizes button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==st.s))};
-$('menu').addEventListener('click',e=>{const el=e.target.closest('.card'),b=e.target.closest('button');if(!el||!b)return;const p=byId[el.dataset.id],st=sel[p.id];
+$('menu').addEventListener('click',e=>{const el=e.target.closest('.card'),b=e.target.closest('button');if(!el||!b)return;if(b.dataset.f!=null){const ph=b.closest('.ph');ph.querySelectorAll('img').forEach((im,i)=>im.hidden=i!=+b.dataset.f);ph.querySelectorAll('.dots button').forEach((d,i)=>d.setAttribute('aria-pressed',i==+b.dataset.f));return}const p=byId[el.dataset.id],st=sel[p.id];
  if(b.dataset.s!=null)st.s=+b.dataset.s;
  else if(b.dataset.q)st.q=Math.max(1,Math.min(50,st.q+ +b.dataset.q));
  else if(b.classList.contains('go')){addItem(p,st);b.classList.add('ok');b.textContent='Adicionado ✓';setTimeout(()=>{b.classList.remove('ok');st.q=1;refresh(el)},1200);return}
