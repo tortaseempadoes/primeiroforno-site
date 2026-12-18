@@ -182,11 +182,18 @@ a{color:inherit}button,input,select,textarea{font:inherit}
 .steps p{margin:6px 0 0;color:#F1DFC8;font-size:16px}
 @media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
-.who{padding-block:56px}
-.who .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.who{padding-block:64px}
+.who .wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:40px;align-items:start}
+.who .whopic{position:sticky;top:100px}
 .who img{width:100%;border-radius:24px;aspect-ratio:4/5;object-fit:cover}
-.who .sig{font-style:italic;color:var(--sun);font-size:20px;margin-top:12px}
-@media(max-width:760px){.who .wrap{grid-template-columns:minmax(0,1fr)}}
+.whologo{background:var(--tint);border-radius:24px;padding:36px 24px;text-align:center}
+.whologo p{margin:16px 0 0;color:var(--soft);font-size:16px}.whologo b{color:var(--ink);font-size:20px}
+.who .kicker{margin:0 0 8px;color:var(--sun);font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:14px}
+.who h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+.who #whoTxt p{font-size:18px;color:var(--soft);margin:0 0 14px;max-width:62ch}
+.who #whoTxt p:first-child{font-size:20px;color:var(--ink)}
+.who .sig{font-style:italic;color:var(--sun);font-size:22px;margin-top:4px}
+@media(max-width:760px){.who .wrap{grid-template-columns:minmax(0,1fr);gap:24px}.who .whopic{position:static}.whologo{display:flex;align-items:center;gap:16px;text-align:left;padding:18px}.whologo svg{width:80px;height:80px;flex:none}.whologo p{margin:0}}
 
 /* entrega */
 .zones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
@@ -274,7 +281,7 @@ dialog.conf::backdrop{background:#0008}
 <svg width="42" height="42" viewBox="0 0 84 84" aria-hidden="true"><g stroke="#E8743B" stroke-width="5" stroke-linecap="round"><line x1="42" y1="4" x2="42" y2="14"/><line x1="14" y1="16" x2="21" y2="24"/><line x1="70" y1="16" x2="63" y2="24"/><line x1="2" y1="40" x2="10" y2="43"/><line x1="82" y1="40" x2="74" y2="43"/></g><path d="M10 66 A32 32 0 0 1 74 66 Z" fill="#E8743B"/><path d="M25 66 L25 52 A17 17 0 0 1 59 52 L59 66 Z" fill="#5A3A22"/><path d="M32 66 L32 54 A10 10 0 0 1 52 54 L52 66 Z" fill="#F2B544"/><rect x="4" y="68" width="76" height="9" rx="4.5" fill="#5A3A22"/></svg>
 <span><small>PRIMEIRO</small><b>FORNO</b></span>
 </a>
-<nav aria-label="Seções"><a href="#cardapio">Cardápio</a><a href="#kits">Kits festa</a><a href="#como">Como encomendar</a><a href="#entrega">Entrega</a><a href="#duvidas">Dúvidas</a></nav>
+<nav aria-label="Seções"><a href="#cardapio">Cardápio</a><a href="#kits">Kits festa</a><a href="#quem-faz">Quem faz</a><a href="#como">Como encomendar</a><a href="#entrega">Entrega</a><a href="#duvidas">Dúvidas</a></nav>
 <button class="cartbtn" id="openCart" type="button" aria-label="Abrir carrinho">Carrinho <i id="cartN">0</i></button>
 </div>
 </header>
@@ -304,6 +311,8 @@ dialog.conf::backdrop{background:#0008}
 <div id="menu"></div>
 </main>
 
+<section class="who" id="quem-faz" hidden aria-labelledby="whoT"><div class="wrap"><div class="whopic" id="whoPic"></div><div><p class="kicker">Quem faz</p><h2 id="whoT"></h2><div id="whoTxt"></div><p class="sig">— Dona Cida</p></div></div></section>
+
 <section class="band" id="como">
 <div class="wrap">
 <h2>Como encomendar</h2>
@@ -316,7 +325,6 @@ dialog.conf::backdrop{background:#0008}
 </div>
 </section>
 
-<section class="who" id="quem-faz" hidden aria-labelledby="whoT"><div class="wrap"><img id="whoImg" alt="Dona Cida na cozinha" src="data:," width="600" height="750"><div><h2 id="whoT" style="font-size:clamp(28px,4vw,40px)">Quem faz</h2><div id="whoTxt"></div><p class="sig">Dona Cida</p></div></div></section>
 
 <section class="wrap" id="entrega" style="padding-top:56px;scroll-margin-top:80px">
 <h2 style="font-size:clamp(28px,4vw,40px)">Entrega por bairro</h2>
@@ -389,7 +397,9 @@ const MAPS_LINK='';          // link do perfil no Google Maps, quando existir
 const MAIS_PEDIDO=[];        // ids que recebem o selo "Mais pedido", ex.: ['f1','k1']
 const DEPOIMENTOS=[];        // ex.: [{t:'O bolo estava perfeito!',n:'Ana',b:'Manaíra'}]
 const FESTAS='';             // ex.: '+120 festas atendidas em João Pessoa'
-const QUEM_FAZ={foto:'',texto:''}; // foto (img/dona-cida.jpg) e 3–4 linhas de história
+const QUEM_FAZ={foto:'', // quando houver: 'img/dona-cida.jpg'
+ titulo:'Onde o sol nasce primeiro, o forno também',
+ texto:"Meu nome é Maria Aparecida Nunes da Silva Santos — mas pode me chamar de Dona Cida.\nSou chef de cozinha, formada pelo IGA de Campinas (SP), mas a minha primeira escola foi a cozinha da minha mãe, Dona Maria Pereira. Foi com ela que aprendi a fazer bolos e pães, e foi ali, entre uma massa e outra, que descobri que cozinhar era o que eu mais amava fazer.\nSou carioca de nascimento e já morei em Brasília, Uruguaiana, Recife e Campinas. Ah, e também em Paramaribo, no Suriname — sim, o meu forno já cruzou fronteira! Há 9 anos, João Pessoa virou a minha casa, e foi aqui que tudo fez sentido.\nComeçar a vender foi um caminho natural: eu sempre gostei de cozinhar, e todo mundo dizia que eu tinha talento, que meus bolos e salgados eram especiais. Então me especializei em confeitaria e passei a trabalhar com aquilo que amo. A minha primeira encomenda foi o bolo de aniversário do filho de um casal de amigos, em Brasília. Eu fiquei muito nervosa — mas foi um sucesso, todo mundo elogiou. Naquele dia, eu entendi que era isso.\nNem tudo foi fácil. Em 2023, perdi meu pai, e por um momento pensei em parar. Mas tenho certeza de que ele gostaria que eu continuasse fazendo aquilo que sempre amei. Continuei — por ele, por mim e por cada cliente que confia em mim nos seus momentos mais especiais.\nO nome Primeiro Forno nasceu dessa história: João Pessoa é a cidade mais oriental das Américas, onde o sol nasce primeiro. E o forno é o lugar onde eu sou feliz, fazendo meus bolos, pães e salgados. Juntei os dois: onde o sol nasce primeiro, o forno também.\nQuando você encomenda comigo, quero que sinta que aquilo foi feito com muito amor, com preocupação em cada detalhe. Porque, para mim, não é só um bolo: é fazer parte, nem que seja um pouquinho, daquele momento tão especial para você. E ver um cliente satisfeito é a minha maior alegria."};
 const REGRA_MISTURA='media'; // 'media' = cada sabor no seu preço; 'maior' = tudo no preço do sabor mais caro
 const EXTRA_2_RECHEIOS=0;    // valor extra para combinar 2 recheios (0 = sem custo)
 
@@ -456,7 +466,8 @@ $('facts').innerHTML=[
 [ico('<path d="M4 20h16M6 20V11a6 6 0 0 1 12 0v9"/><path d="M10 20v-5a2 2 0 0 1 4 0v5"/>'),'Feito em casa','Receitas da Dona Cida']
 ].map(([i,b,s])=>`<div class="fact">${i}<div><b>${b}</b><span>${s}</span></div></div>`).join('');
 if(DEPOIMENTOS.length){$('depoimentos').hidden=false;$('depos').innerHTML=DEPOIMENTOS.map(d=>`<blockquote>“${esc(d.t)}”<cite>${esc(d.n)} · ${esc(d.b)}</cite></blockquote>`).join('');$('festas').textContent=FESTAS}
-if(QUEM_FAZ.foto&&QUEM_FAZ.texto){$('quem-faz').hidden=false;$('whoImg').src=QUEM_FAZ.foto;$('whoTxt').innerHTML=QUEM_FAZ.texto.split('\n').map(t=>`<p style="font-size:18px;color:var(--soft)">${esc(t)}</p>`).join('')}
+if(QUEM_FAZ.texto){$('quem-faz').hidden=false;$('whoT').textContent=QUEM_FAZ.titulo;$('whoTxt').innerHTML=QUEM_FAZ.texto.split('\n').map(t=>`<p>${esc(t)}</p>`).join('');
+ $('whoPic').innerHTML=QUEM_FAZ.foto?`<img src="${esc(QUEM_FAZ.foto)}" alt="Dona Cida na cozinha" loading="lazy">`:`<div class="whologo"><svg width="160" height="160" viewBox="0 0 84 84" aria-hidden="true"><g stroke="#E8743B" stroke-width="5" stroke-linecap="round"><line x1="42" y1="4" x2="42" y2="14"/><line x1="14" y1="16" x2="21" y2="24"/><line x1="70" y1="16" x2="63" y2="24"/><line x1="2" y1="40" x2="10" y2="43"/><line x1="82" y1="40" x2="74" y2="43"/></g><path d="M10 66 A32 32 0 0 1 74 66 Z" fill="#E8743B"/><path d="M25 66 L25 52 A17 17 0 0 1 59 52 L59 66 Z" fill="#5A3A22"/><path d="M32 66 L32 54 A10 10 0 0 1 52 54 L52 66 Z" fill="#F2B544"/><rect x="4" y="68" width="76" height="9" rx="4.5" fill="#5A3A22"/></svg><p><b>Dona Cida</b><br>Chef de cozinha formada pelo IGA de Campinas (SP)<br>Em João Pessoa há 9 anos</p></div>`}
 if(HORARIO){$('horFoot').hidden=$('horRet').hidden=false;$('horFoot').textContent='Atendimento: '+HORARIO+'.';$('horRet').textContent='Retirada '+HORARIO+'.'}
 if(MAPS_LINK){$('mapsFoot').hidden=false;$('mapsFoot').innerHTML=`<a href="${esc(MAPS_LINK)}" target="_blank" rel="noopener">Ver no Google Maps</a>`}
 $('zones').innerHTML=ZONAS.map(z=>`<div class="zone"><h3>${z.z} · ${z.km}</h3><div class="fee">${brl(z.v)}</div><p>${z.b.join(', ')}</p></div>`).join('');
