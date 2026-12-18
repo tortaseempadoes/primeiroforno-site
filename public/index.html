@@ -383,7 +383,7 @@ const WA='5583981022094';
 const HORARIO='';            // ex.: 'Segunda a sábado, das 9h às 18h'
 const HORA_MIN='', HORA_MAX='';// ex.: '09:00', '18:00' — valida o horário do pedido
 const PAGAMENTO=['Pix','Cartão (débito ou crédito)','Dinheiro']; // confirmar com a Dona Cida
-const POLITICA='Bolos de festa e doces finos: sinal de 50% na encomenda e 50% na entrega ou retirada. Os demais produtos são pagos no momento da encomenda.';
+const POLITICA='Bolos de festa e doces finos: sinal de 50% na encomenda e 50% na entrega ou retirada. Os demais produtos são pagos no momento da encomenda. Em caso de cancelamento, o valor do sinal não é devolvido.';
 const SINAL=l=>l.id=='f1'||l.id=='mix-doces'; // itens com sinal de 50%
 const MAPS_LINK='';          // link do perfil no Google Maps, quando existir
 const MAIS_PEDIDO=[];        // ids que recebem o selo "Mais pedido", ex.: ['f1','k1']
@@ -475,6 +475,7 @@ const FAQ=[
 ['Vocês entregam em Cabedelo?','Sim: Intermares, Camboinha, Ponta de Campina, Centro e Poço estão nas zonas de entrega. Para outros bairros ou cidades, a taxa é combinada pelo WhatsApp.'],
 ['Como misturo sabores de docinhos e salgados?','Em Doces finos e Salgados, escolha uma bandeja de 50 ou 100 unidades e use o + de cada sabor. Cada sabor entra de 25 em 25.'],
 ['Como funciona o pagamento?',POLITICA?POLITICA+' A forma de pagamento é escolhida no carrinho.':'A forma de pagamento é escolhida no carrinho e confirmada pela Dona Cida no WhatsApp, junto com o pedido.'],
+['E se eu precisar cancelar?','Em caso de cancelamento, o valor do sinal (50% dos bolos de festa e doces finos) não é devolvido, porque os ingredientes são comprados e separados para o seu pedido.'],
 ['Onde fica a retirada?','Em Manaíra, com hora marcada e sem taxa. O endereço exato é enviado pelo WhatsApp depois da confirmação do pedido.']];
 $('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
@@ -620,7 +621,7 @@ function msg(){const f=fee(),L=['Olá! Quero fazer uma encomenda pelo site da Pr
  if($('obs').value.trim())L.push(`*Observações:* ${$('obs').value.trim()}`);
  L.push('',`Produtos: ${brl(total())}`);
  L.push(`*${hasDec()?'Total estimado':'Total'}: ${brl(total()+(f.v||0))}*${hasDec()?' + decoração (a partir de '+brl(DECOR)+', valor final confirmado no WhatsApp)':''}${modo=='Entrega'&&f.v==null?' + taxa de entrega a combinar':''}`);
- const sp=split();if(sp.has)L.push(`Pagar na encomenda (sinal de 50% + demais itens): ${brl(sp.now)}${modo=='Entrega'&&f.v==null?' + taxa de entrega':''}`,`Restante na ${modo=='Entrega'?'entrega':'retirada'}: ${brl(sp.later)}${hasDec()?' + decoração':''}`);else L.push('Pagamento integral na encomenda.');
+ const sp=split();if(sp.has)L.push(`Pagar na encomenda (sinal de 50% + demais itens): ${brl(sp.now)}${modo=='Entrega'&&f.v==null?' + taxa de entrega':''}`,`Restante na ${modo=='Entrega'?'entrega':'retirada'}: ${brl(sp.later)}${hasDec()?' + decoração':''}`,'Em caso de cancelamento, o sinal não é devolvido.');else L.push('Pagamento integral na encomenda.');
  return L.join('\n')}
 function upd(){const f=fee(),p=total();$('sumP').textContent=brl(p);
  $('feeL').textContent=modo=='Retirada'?'Retirada':($('bairro').value&&$('bairro').value!='Outro'?'Entrega ('+$('bairro').value+')':'Entrega');$('feeV').textContent=f.t;
