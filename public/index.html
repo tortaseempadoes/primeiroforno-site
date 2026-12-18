@@ -366,10 +366,10 @@ dialog.conf::backdrop{background:#0008}
 <label>Forma de pagamento <i aria-hidden="true">*</i><select id="pag" required aria-describedby="e-pag"><option value="">Escolha</option></select></label><p class="fe" id="e-pag"></p>
 <p class="small" id="pagInfo" hidden></p>
 <label>Observações<textarea id="obs" rows="2" placeholder="Ex.: sem cebola, entregar na portaria"></textarea></label>
-<div class="sum"><div><span>Produtos</span><span id="sumP">R$ 0,00</span></div><div><span id="feeL">Entrega</span><span id="feeV">escolha o bairro</span></div><div class="t"><span id="totL">Total</span><span id="sumT">R$ 0,00</span></div><span class="nt" id="totNote" hidden></span></div>
+<div class="sum"><div><span>Produtos</span><span id="sumP">R$ 0,00</span></div><div><span id="feeL">Entrega</span><span id="feeV">escolha o bairro</span></div><div class="t"><span id="totL">Total</span><span id="sumT">R$ 0,00</span></div><span class="nt" id="totNote" hidden></span><div id="splitA"><span>Pagar na encomenda</span><span id="payNow"></span></div><div id="splitB"><span>Na entrega/retirada</span><span id="payLater"></span></div></div>
 <p class="missing" id="missing" aria-live="polite"></p>
 <button class="send" id="send" type="button" disabled>Enviar pedido pelo WhatsApp</button>
-<p class="small">Encomendas com no mínimo 24 horas de antecedência. A Dona Cida confirma o pedido pelo WhatsApp.</p>
+<p class="small">Encomendas com no mínimo 24 horas de antecedência. A Dona Cida confirma o pedido pelo WhatsApp e envia os dados para o pagamento.</p>
 </form>
 </div>
 </aside>
@@ -383,7 +383,8 @@ const WA='5583981022094';
 const HORARIO='';            // ex.: 'Segunda a sábado, das 9h às 18h'
 const HORA_MIN='', HORA_MAX='';// ex.: '09:00', '18:00' — valida o horário do pedido
 const PAGAMENTO=['Pix','Cartão (débito ou crédito)','Dinheiro']; // confirmar com a Dona Cida
-const POLITICA='';           // ex.: 'Pedidos confirmados com sinal de 50% via Pix. Cancelamento com até 48h de antecedência.'
+const POLITICA='Bolos de festa e doces finos: sinal de 50% na encomenda e 50% na entrega ou retirada. Os demais produtos são pagos no momento da encomenda.';
+const SINAL=l=>l.id=='f1'||l.id=='mix-doces'; // itens com sinal de 50%
 const MAPS_LINK='';          // link do perfil no Google Maps, quando existir
 const MAIS_PEDIDO=[];        // ids que recebem o selo "Mais pedido", ex.: ['f1','k1']
 const DEPOIMENTOS=[];        // ex.: [{t:'O bolo estava perfeito!',n:'Ana',b:'Manaíra'}]
@@ -473,7 +474,7 @@ const FAQ=[
 ['Posso mandar uma foto de referência para a decoração?','Pode. Marque “Tenho foto de referência” e envie a foto na conversa do WhatsApp, logo depois de mandar o pedido.'],
 ['Vocês entregam em Cabedelo?','Sim: Intermares, Camboinha, Ponta de Campina, Centro e Poço estão nas zonas de entrega. Para outros bairros ou cidades, a taxa é combinada pelo WhatsApp.'],
 ['Como misturo sabores de docinhos e salgados?','Em Doces finos e Salgados, escolha uma bandeja de 50 ou 100 unidades e use o + de cada sabor. Cada sabor entra de 25 em 25.'],
-['Como faço o pagamento?',POLITICA||'A forma de pagamento é escolhida no carrinho e confirmada pela Dona Cida no WhatsApp, junto com o pedido.'],
+['Como funciona o pagamento?',POLITICA?POLITICA+' A forma de pagamento é escolhida no carrinho.':'A forma de pagamento é escolhida no carrinho e confirmada pela Dona Cida no WhatsApp, junto com o pedido.'],
 ['Onde fica a retirada?','Em Manaíra, com hora marcada e sem taxa. O endereço exato é enviado pelo WhatsApp depois da confirmação do pedido.']];
 $('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
@@ -579,6 +580,7 @@ const lineDesc=l=>{if(l.id.startsWith('mix-'))return Object.entries(l.mix).map((
  if(p.t=='kit'){o.push('Bolo: '+MASSAS[l.massa]+' com '+RECHEIOS[l.r1]);return o.join(' · ')+'\n'+kitTxt(p,l,'\n').replace(/^s/,'S').replace('\ndoces','\nDoces')+'\nRefrigerante: '+REFRI[l.refri]}
  return o.join(' · ')};
 const hasDec=()=>cart.some(l=>l.dec);
+const split=()=>{const f=fee();let half=0,full=0;cart.forEach(l=>{const v=lineUnit(l)*l.q;if(SINAL(l))half+=v;else full+=v});const now=Math.round((half/2+full+(f.v||0))*100)/100;return{now,later:Math.round(half/2*100)/100,has:half>0}};
 const total=()=>cart.reduce((a,l)=>a+lineUnit(l)*l.q,0);
 let modo='Entrega';
 const fee=()=>{if(modo=='Retirada')return{v:0,t:'sem taxa'};const b=$('bairro').value;if(!b)return{v:null,t:'escolha o bairro'};if(b=='Outro')return{v:null,t:'a combinar'};return{v:FEE[b],t:brl(FEE[b])}};
@@ -618,10 +620,12 @@ function msg(){const f=fee(),L=['Olá! Quero fazer uma encomenda pelo site da Pr
  if($('obs').value.trim())L.push(`*Observações:* ${$('obs').value.trim()}`);
  L.push('',`Produtos: ${brl(total())}`);
  L.push(`*${hasDec()?'Total estimado':'Total'}: ${brl(total()+(f.v||0))}*${hasDec()?' + decoração (a partir de '+brl(DECOR)+', valor final confirmado no WhatsApp)':''}${modo=='Entrega'&&f.v==null?' + taxa de entrega a combinar':''}`);
+ const sp=split();if(sp.has)L.push(`Pagar na encomenda (sinal de 50% + demais itens): ${brl(sp.now)}${modo=='Entrega'&&f.v==null?' + taxa de entrega':''}`,`Restante na ${modo=='Entrega'?'entrega':'retirada'}: ${brl(sp.later)}${hasDec()?' + decoração':''}`);else L.push('Pagamento integral na encomenda.');
  return L.join('\n')}
 function upd(){const f=fee(),p=total();$('sumP').textContent=brl(p);
  $('feeL').textContent=modo=='Retirada'?'Retirada':($('bairro').value&&$('bairro').value!='Outro'?'Entrega ('+$('bairro').value+')':'Entrega');$('feeV').textContent=f.t;
  $('totL').textContent=hasDec()?'Total estimado':'Total';$('sumT').textContent=brl(p+(f.v||0))+(hasDec()?' + decoração':'')+(modo=='Entrega'&&f.v==null?' + entrega':'');
+ const sp=split();$('splitA').hidden=$('splitB').hidden=!cart.length||!sp.has;$('payNow').textContent=brl(sp.now)+(modo=='Entrega'&&fee().v==null?' + entrega':'');$('payLater').textContent=brl(sp.later)+(hasDec()?' + decoração':'');
  $('totNote').hidden=!hasDec();$('totNote').textContent=`Decoração personalizada: a partir de ${brl(DECOR)}, valor final confirmado no WhatsApp.`;
  const E=showErr(),keys=Object.keys(E);$('send').disabled=!cart.length||keys.length>0;
  $('missing').textContent=keys.length?'Para enviar, preencha: '+[...new Set(keys.map(k=>LBL[k]))].join(', ')+'.':''}
