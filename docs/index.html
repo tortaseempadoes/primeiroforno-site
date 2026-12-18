@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="Encomende bolo de festa, kits, doces e salgados feitos em casa pela Dona Cida. Entrega por bairro em João Pessoa e retirada em Manaíra.">
 <meta name="twitter:image" content="https://primeiroforno.com.br/img/og-primeiro-forno.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Bakery","name":"Primeiro Forno","url":"https://primeiroforno.com.br/","image":"https://primeiroforno.com.br/img/og-primeiro-forno.jpg","telephone":"+55-83-98102-2094","priceRange":"R$","servesCuisine":"Confeitaria e salgados","address":{"@type":"PostalAddress","addressLocality":"João Pessoa","addressRegion":"PB","addressCountry":"BR","streetAddress":"Manaíra"},"areaServed":[{"@type":"City","name":"João Pessoa"},{"@type":"City","name":"Cabedelo"}],"sameAs":["https://www.instagram.com/primeiroforno/"],"slogan":"Onde o sol nasce primeiro, o forno também."}
+{"@context":"https://schema.org","@type":"Bakery","name":"Primeiro Forno","url":"https://primeiroforno.com.br/","image":"https://primeiroforno.com.br/img/og-primeiro-forno.jpg","telephone":"+55-83-98102-2094","priceRange":"R$","servesCuisine":"Confeitaria e salgados","address":{"@type":"PostalAddress","addressLocality":"João Pessoa","addressRegion":"PB","addressCountry":"BR","streetAddress":"Manaíra"},"areaServed":[{"@type":"City","name":"João Pessoa"},{"@type":"City","name":"Cabedelo"}],"sameAs":["https://www.instagram.com/primeiroforno/"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"14:00"}],"slogan":"Onde o sol nasce primeiro, o forno também."}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -388,8 +388,9 @@ dialog.conf::backdrop{background:#0008}
 /* ===== Configuração: o que depende da Dona Cida =====
    Quando ela definir, é só preencher aqui. Itens vazios não aparecem no site. */
 const WA='5583981022094';
-const HORARIO='das 9h às 18h';            // ex.: 'Segunda a sábado, das 9h às 18h'
-const HORA_MIN='09:00', HORA_MAX='18:00';// ex.: '09:00', '18:00' — valida o horário do pedido
+const HORARIO='de segunda a sexta, das 9h às 18h, e aos sábados, das 9h às 14h';
+const HORA_MIN='09:00', HORA_MAX='18:00';// faixa geral do campo de horário
+const DIAS={1:['09:00','18:00'],2:['09:00','18:00'],3:['09:00','18:00'],4:['09:00','18:00'],5:['09:00','18:00'],6:['09:00','14:00']}; // 0=domingo (fechado)
 const PAGAMENTO=['Pix','Cartão (débito ou crédito)','Dinheiro']; // confirmado em 18/12/2026
 const POLITICA='Bolos de festa e doces finos: sinal de 50% na encomenda e 50% na entrega ou retirada. Os demais produtos são pagos no momento da encomenda. Em caso de cancelamento, o valor do sinal não é devolvido.';
 const SINAL=l=>l.id=='f1'||l.id=='mix-doces'; // itens com sinal de 50%
@@ -410,13 +411,13 @@ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 
 const MASSAS=['Massa branca','Massa de chocolate','Red velvet'];
 const RECHEIOS=['Ninho com morango','Maracujá trufado','Abacaxi','Beijinho','Dois amores','Brigadeiro','Paçoca','Baba de moça','Chocolate','Crocante'];
-const REFRI=['Cola','Guaraná','Laranja']; // confirmar marcas/sabores com a Dona Cida
+const REFRI=['Guaraná Antarctica']; // confirmado em 18/12/2026
 const KG=[{l:'1 kg',p:120,i:'cerca de 10 fatias'},{l:'1,5 kg',p:180,i:'cerca de 15 fatias'},{l:'2 kg',p:240,i:'cerca de 20 fatias'},{l:'3 kg',p:360,i:'cerca de 30 fatias'}];
 const DECOR=30;
 const CASEIRO=[{l:'Pequeno',p:55,i:'8 a 10 fatias'},{l:'Grande',p:95,i:'15 a 20 fatias'}];
 const PAO=[{l:'Pequeno',p:65,i:'cerca de 6 fatias'},{l:'Grande',p:100,i:'cerca de 10 fatias'}];
 const CATS=[
-{id:'bolos-festa',n:'Bolos de festa',d:'Recheados e decorados, vendidos por quilo. Monte o seu: tamanho, massa, até 2 recheios e decoração personalizada.'},
+{id:'bolos-festa',n:'Bolos de festa',d:'Recheados e decorados, vendidos por quilo. Monte o seu: tamanho, massa, recheio e decoração personalizada.'},
 {id:'bolos-caseiros',n:'Bolos caseiros',d:'O bolo da tarde, com cobertura generosa.'},
 {id:'paes',n:'Pães recheados',d:'Pães caseiros recheados, em dois tamanhos.'},
 {id:'tortas',n:'Tortas salgadas',d:'Quiche e empadão, sempre inteiros.'},
@@ -446,8 +447,8 @@ const P=[
 {id:'s4',cat:'salgados',t:'flavor',n:'Quibe',m:60,c:110},
 {id:'s5',cat:'salgados',t:'flavor',n:'Enroladinho de salsicha',m:60,c:110},
 {id:'s6',cat:'salgados',t:'flavor',n:'Empadinha de frango',m:75,c:140}];
-const KIT_SAL=['s1','s2','s3','s4','s5'];   // sabores de salgado que entram nos kits (confirmar)
-const KIT_DOC=['d1','d2','d3','d4'];        // sabores de doce que entram nos kits (confirmar)
+const KIT_SAL=['s1','s2','s3','s4','s5','s6']; // todos os salgados entram nos kits
+const KIT_DOC=['d1','d2','d3','d4','d5','d6','d7']; // todos os doces entram nos kits
 const FOTO={f1:['01-bolo-de-festa-1','01-bolo-de-festa-2','01-bolo-de-festa-3'],c1:'02-bolo-cenoura-com-cobertura-de-chocolate',c2:'03-bolo-laranja-com-cobertura-de-laranja',p1:'04-pao-italiano-recheado',p2:'05-pao-de-calabresa',t1:'06-quiche-de-alho-poro',t2:'07-empadao-de-frango',k1:'08-kit-10-pessoas',k2:'09-kit-20-pessoas',d1:'10-brigadeiro-gourmet',d2:'11-beijinho-gourmet',d3:'12-ninho-com-nutella',d4:'13-olho-de-sogra',d5:'14-surpresa-de-uva',d6:'15-camafeu',d7:'16-brigadeiro-de-pistache',s1:'17-coxinha-de-frango',s2:'18-bolinha-de-queijo',s3:'19-risole-de-carne',s4:'20-quibe',s5:'21-enroladinho-de-salsicha',s6:'22-empadinha-de-frango'};
 const ZONAS=[
 {z:'Zona 1',km:'até 3 km',v:8,b:['Manaíra','Aeroclube','Jardim Oceania','Tambaú','São José','João Agripino']},
@@ -480,14 +481,15 @@ $('waFloat').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá! Vim pel
 const FAQ=[
 ['Com quanto tempo de antecedência preciso encomendar?','Todas as encomendas precisam de pelo menos 24 horas de antecedência, para entrega ou retirada. Para festas grandes, quanto antes melhor.'],
 ['Quantas fatias rende cada tamanho de bolo de festa?',KG.map(k=>`${k.l}: ${k.i}`).join('; ')+'.'],
-['Posso combinar dois recheios no bolo?','Sim. No card do bolo de festa, escolha o segundo recheio no campo “2º recheio”.'],
+['Posso combinar dois recheios no bolo?','Não. Cada bolo de festa leva um recheio, escolhido entre os sabores do cardápio.'],
 ['Como funciona a decoração personalizada?','Marque “Decoração personalizada” e informe tema, nome e idade. O valor começa em R$ 30 e é confirmado pelo WhatsApp, de acordo com o tema.'],
 ['Posso mandar uma foto de referência para a decoração?','Pode. Marque “Tenho foto de referência” e envie a foto na conversa do WhatsApp, logo depois de mandar o pedido.'],
 ['Vocês entregam em Cabedelo?','Sim: Intermares, Camboinha, Ponta de Campina, Centro e Poço estão nas zonas de entrega. Para outros bairros ou cidades, a taxa é combinada pelo WhatsApp.'],
 ['Como misturo sabores de docinhos e salgados?','Em Doces finos e Salgados, escolha uma bandeja de 50 ou 100 unidades e use o + de cada sabor. Cada sabor entra de 25 em 25.'],
 ['Como funciona o pagamento?',POLITICA?POLITICA+' A forma de pagamento é escolhida no carrinho.':'A forma de pagamento é escolhida no carrinho e confirmada pela Dona Cida no WhatsApp, junto com o pedido.'],
 ['E se eu precisar cancelar?','Em caso de cancelamento, o valor do sinal (50% dos bolos de festa e doces finos) não é devolvido, porque os ingredientes são comprados e separados para o seu pedido.'],
-['Qual o horário de atendimento?','Atendemos e fazemos entregas e retiradas das 9h às 18h.'],
+['Qual o horário de atendimento?','De segunda a sexta, das 9h às 18h, e aos sábados, das 9h às 14h. Não abrimos aos domingos. Entregas e retiradas seguem o mesmo horário.'],
+['Nos kits, posso escolher os sabores de salgados e doces?','Sim. Todos os sabores do cardápio entram nos kits, com no mínimo 25 unidades de cada sabor. O refrigerante dos kits é Guaraná Antarctica de 1 L.'],
 ['Onde fica a retirada?','Em Manaíra, com hora marcada e sem taxa. O endereço exato é enviado pelo WhatsApp depois da confirmação do pedido.']];
 $('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
@@ -506,10 +508,9 @@ const mixer=(p,key,ids,total)=>{const step=total%25==0?25:total;return `<div cla
 
 const cardHTML=p=>{
  if(p.t=='cake'){const f=[].concat(FOTO.f1);return `<article class="card wide" data-id="${p.id}">${badge(p)}<div class="gal"><div class="ph">${imgs(p)}</div><div class="thumbs" role="group" aria-label="Fotos do bolo">${f.map((n,i)=>`<button type="button" data-f="${i}" aria-pressed="${i==0}" aria-label="Ver foto ${i+1}"><img src="img/${n}.jpg" alt="" loading="lazy" width="72" height="72"></button>`).join('')}</div></div>
-<div class="cb"><h3>${esc(p.n)}</h3><div class="d">Escolha o tamanho, a massa e até 2 recheios. A decoração personalizada é orçada à parte.</div>${sizes(p)}
+<div class="cb"><h3>${esc(p.n)}</h3><div class="d">Escolha o tamanho, a massa e o recheio. A decoração personalizada é orçada à parte.</div>${sizes(p)}
 <label class="fld">Massa<select data-k="massa">${opt(MASSAS,0)}</select></label>
-<div class="row2"><label class="fld">Recheio<select data-k="r1">${opt(RECHEIOS,0)}</select></label><label class="fld">2º recheio (opcional)<select data-k="r2">${opt(RECHEIOS,-1,'Só um recheio')}</select></label></div>
-${EXTRA_2_RECHEIOS?`<p class="hint">Combinar 2 recheios: + ${brl(EXTRA_2_RECHEIOS)}.</p>`:''}
+<label class="fld">Recheio<select data-k="r1">${opt(RECHEIOS,0)}</select></label>
 <label class="chk"><input type="checkbox" data-k="dec"><span>Decoração personalizada (tema, nome e idade)<br><span class="hint">a partir de ${brl(DECOR)}, valor final confirmado no WhatsApp</span></span></label>
 <div class="decobox" data-deco hidden><label class="fld">Tema<input data-k="tema" placeholder="Ex.: jardim encantado, futebol, Frozen" maxlength="80"></label><div class="row2"><label class="fld">Nome no bolo<input data-k="nomeB" maxlength="40"></label><label class="fld">Idade<input data-k="idade" inputmode="numeric" maxlength="3"></label></div>
 <label class="chk" style="padding-top:0"><input type="checkbox" data-k="ref"><span>Tenho foto de referência<br><span class="hint">Envie a foto na conversa do WhatsApp depois do pedido.</span></span></label></div>
@@ -517,7 +518,7 @@ ${addRow(p)}</div></article>`}
  if(p.t=='kit')return `<article class="card" data-id="${p.id}">${badge(p)}<div class="ph">${imgs(p)}</div><div class="cb"><h3>${esc(p.n)}</h3><div class="d">${esc(p.d)}</div>${sizes(p)}
 <div class="row2"><label class="fld">Massa do bolo<select data-k="massa">${opt(MASSAS,0)}</select></label><label class="fld">Recheio do bolo<select data-k="r1">${opt(RECHEIOS,0)}</select></label></div>
 ${mixer(p,'fsal',KIT_SAL,p.sal)}${mixer(p,'fdoc',KIT_DOC,p.doc)}
-<label class="fld">Refrigerante (1 L)<select data-k="refri">${opt(REFRI,0)}</select></label>
+${REFRI.length>1?`<label class="fld">Refrigerante (1 L)<select data-k="refri">${opt(REFRI,0)}</select></label>`:`<p class="hint">Refrigerante: ${esc(REFRI[0])} 1 L.</p>`}
 <p class="hint" data-kitsum></p>${addRow(p)}</div></article>`;
  if(p.t=='flavor'){const cat=p.cat;return `<article class="card fcard" data-id="${p.id}" data-flavor="${cat}">${badge(p)}<div class="ph">${imgs(p)}</div><div class="cb"><h3>${esc(p.n)}</h3><div class="tiers">Meio cento <b>${brl(p.m)}</b> · Cento <b>${brl(p.c)}</b></div>
 <div class="add"><span class="lbl">Na bandeja</span><div class="qty"><button type="button" data-t="-1" aria-label="Tirar 25 ${esc(p.n)} da bandeja">−</button><span data-tq>0</span><button type="button" data-t="1" aria-label="Pôr 25 ${esc(p.n)} na bandeja">+</button></div></div></div></article>`}
@@ -539,7 +540,7 @@ function refresh(el){const p=byId[el.dataset.id],s=st[p.id];
  el.querySelector('.qty span').textContent=s.q;el.querySelector('[data-q="-1"]').disabled=s.q<=1;
  let ok=true;
  if(p.t=='kit'){el.querySelectorAll('[data-mix]').forEach(m=>{const k=m.dataset.mix,T=+m.dataset.total,step=+m.dataset.step,q=s[k];const tot=sumQ(q);m.querySelectorAll('[data-mq]').forEach(sp=>sp.textContent=q[sp.dataset.mq]||0);m.querySelectorAll('[data-m]').forEach(b=>{const v=q[b.dataset.m]||0;b.disabled=b.dataset.d<0?v<=0:tot+step>T});m.querySelector('[data-sumlbl]').textContent=tot==T?'completo ✓':`${tot} de ${T}`;if(tot!=T)ok=false});
-  el.querySelector('[data-kitsum]').textContent='Resumo: bolo de '+MASSAS[s.massa].toLowerCase()+' com '+RECHEIOS[s.r1].toLowerCase()+' · '+kitTxt(p,s,', ')+' · refrigerante '+REFRI[s.refri].toLowerCase()+'.'}
+  el.querySelector('[data-kitsum]').textContent='Resumo: bolo de '+MASSAS[s.massa].toLowerCase()+' com '+RECHEIOS[s.r1].toLowerCase()+' · '+kitTxt(p,s,', ')+' · refrigerante '+REFRI[s.refri]+'.'}
  if(p.t=='cake'){el.querySelector('[data-deco]').hidden=!s.dec}
  const go=el.querySelector('.go');if(!go.classList.contains('ok')){go.disabled=!ok;go.querySelector('span').textContent=ok?'Adicionar':'Complete os sabores';go.querySelector('[data-pv]').textContent=brl(unitOf(p,s)*s.q)+(p.t=='cake'&&s.dec?' + decoração':'')}}
 function refreshTray(cat){const t=TRAY[cat],el=document.querySelector(`[data-tray="${cat}"]`),tot=sumQ(t.q),pv=trayPrice(cat,t.T,t.q);
@@ -580,7 +581,7 @@ $('q').addEventListener('input',()=>{const q=norm($('q').value.trim());let any=f
  document.querySelectorAll('#menu .promo').forEach(x=>x.hidden=!!q);$('noresult').hidden=any});
 
 /* ===== carrinho ===== */
-let cart=[];try{cart=JSON.parse(localStorage.getItem('pf_cart_v2')||'[]').filter(l=>byId[l.id]||/^mix-(doces|salgados)$/.test(l.id))}catch(e){}
+let cart=[];try{cart=JSON.parse(localStorage.getItem('pf_cart_v2')||'[]').filter(l=>byId[l.id]||/^mix-(doces|salgados)$/.test(l.id));cart.forEach(l=>{if('r2' in l)l.r2=-1;if('refri' in l&&!REFRI[l.refri])l.refri=0})}catch(e){}
 const saveC=()=>{try{localStorage.setItem('pf_cart_v2',JSON.stringify(cart))}catch(e){}};
 const keyOf=l=>JSON.stringify({...l,q:0});
 function addLine(l){const k=keyOf(l),f=cart.find(c=>keyOf(c)==k);if(f)f.q+=l.q;else cart.push(l);saveC();render()}
@@ -621,7 +622,7 @@ function errors(){const E={};const d=$('fone').value.replace(/\D/g,'');
  if(!d)E.fone='Informe seu WhatsApp.';else if(d.length!=11||d[2]!='9'||+d.slice(0,2)<11||d[1]=='0')E.fone='Use DDD + número com 9 dígitos, ex.: (83) 98102-2094.';
  if(modo=='Entrega'){if(!$('bairro').value)E.bairro='Escolha o bairro de entrega.';if(!$('rua').value.trim())E.rua='Informe a rua.';if(!$('num').value.trim())E.num='Informe o número.'}
  if(!$('data').value||!$('hora').value)E.data='Escolha a data e o horário.';
- else{const w=new Date($('data').value+'T'+$('hora').value);if(isNaN(w)||w-new Date()<24*3600e3)E.data='Escolha um horário com pelo menos 24 horas a partir de agora.';else if(HORA_MIN&&$('hora').value<HORA_MIN||HORA_MAX&&$('hora').value>HORA_MAX)E.data=`Escolha um horário entre ${HORA_MIN} e ${HORA_MAX}.`}
+ else{const w=new Date($('data').value+'T'+$('hora').value);if(isNaN(w)||w-new Date()<24*3600e3)E.data='Escolha um horário com pelo menos 24 horas a partir de agora.';else{const dh=DIAS[w.getDay()];if(!dh)E.data='Não abrimos aos domingos. Escolha outro dia.';else if($('hora').value<dh[0]||$('hora').value>dh[1])E.data=w.getDay()==6?`Aos sábados, escolha um horário entre ${dh[0]} e ${dh[1]}.`:`Escolha um horário entre ${dh[0]} e ${dh[1]}.`}}
  if(!$('pag').value)E.pag='Escolha a forma de pagamento.';return E}
 const LBL={nome:'nome',fone:'WhatsApp',bairro:'bairro',rua:'rua',num:'número',data:'data e horário',pag:'pagamento'};
 function showErr(){const E=errors();['nome','fone','bairro','rua','num','data','pag'].forEach(k=>{const show=(tried||touched.has(k))&&E[k];$('e-'+k).textContent=show?E[k]:'';const inp=k=='data'?[$('data'),$('hora')]:[$(k)];inp.forEach(i=>i.setAttribute('aria-invalid',!!show))});return E}
