@@ -1,5 +1,5 @@
 # Primeiro Forno
 
-Site de encomendas da Primeiro Forno (Manaíra, João Pessoa/PB): primeiroforno.com.br.
+Site de encomendas da Primeiro Forno (Manaíra, João Pessoa/PB): https://primeiroforno.com.br
 
-Site estático em `public/`. Publicado pelo Netlify a cada push na branch main.
+Site estático na pasta `docs/`, publicado pelo GitHub Pages a cada push na branch main.
