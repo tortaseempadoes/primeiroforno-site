@@ -381,13 +381,14 @@ dialog.conf::backdrop{background:#0008}
 </form>
 </div>
 </aside>
-<dialog class="conf" id="conf" aria-labelledby="confT"><div class="ch"><h2 id="confT">Confira seu pedido</h2><p class="small" style="margin-top:4px">É esta mensagem que vai para o WhatsApp da Primeiro Forno.</p></div><pre id="confTxt"></pre><div class="cf"><a class="send" id="confGo" href="#" target="_blank" rel="noopener">Abrir o WhatsApp e enviar</a><button class="btn alt" type="button" id="confBack">Voltar e corrigir</button></div></dialog>
+<dialog class="conf" id="conf" aria-labelledby="confT"><div class="ch"><h2 id="confT">Confira seu pedido</h2><p class="small" style="margin-top:4px">É esta mensagem que vai para o WhatsApp da Primeiro Forno. Uma cópia também vai para o e-mail de pedidos da loja.</p></div><pre id="confTxt"></pre><div class="cf"><a class="send" id="confGo" href="#" target="_blank" rel="noopener">Abrir o WhatsApp e enviar</a><button class="btn alt" type="button" id="confBack">Voltar e corrigir</button></div></dialog>
 
 <script>
 {
 /* ===== Configuração: o que depende da Dona Cida =====
    Quando ela definir, é só preencher aqui. Itens vazios não aparecem no site. */
 const WA='5583981022094';
+const EMAIL_PEDIDOS='primeiroforno@muse.ai'; // cópia de cada pedido por e-mail (FormSubmit). Vazio = desligado
 const HORARIO='de segunda a sexta, das 9h às 18h, e aos sábados, das 9h às 14h';
 const HORA_MIN='09:00', HORA_MAX='18:00';// faixa geral do campo de horário
 const DIAS={1:['09:00','18:00'],2:['09:00','18:00'],3:['09:00','18:00'],4:['09:00','18:00'],5:['09:00','18:00'],6:['09:00','14:00']}; // 0=domingo (fechado)
@@ -648,7 +649,21 @@ $('form').addEventListener('input',()=>{saveF();upd()});$('form').addEventListen
 $('form').addEventListener('submit',e=>e.preventDefault());
 $('send').addEventListener('click',()=>{tried=true;setMin();const E=showErr();if(Object.keys(E).length){upd();const first=document.querySelector('#form [aria-invalid=true]');if(first)first.focus();return}
  const m=msg();$('confTxt').textContent=m;$('confGo').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);$('conf').showModal()});
-$('confBack').onclick=()=>$('conf').close();$('confGo').addEventListener('click',()=>setTimeout(()=>$('conf').close(),300));
+
+// Cópia do pedido por e-mail, enviada quando a cliente toca em "Abrir o WhatsApp e enviar"
+function pedidoEmail(){const f=fee(),sp=split(),nome=$('nome').value.trim(),quando=`${fmtD($('data').value)} às ${$('hora').value}`;
+ const itens=cart.map(l=>{const d=lineDesc(l);return `${l.q}x ${lineName(l)} — ${brl(lineUnit(l)*l.q)}${d?'\n   '+d.split('\n').join('\n   '):''}`}).join('\n');
+ const o={_subject:`Novo pedido do site — ${nome} — ${modo} em ${quando}`,_template:'table',_captcha:'false',
+  'Cliente':nome,'WhatsApp da cliente':$('fone').value.trim(),'Itens':itens,'Produtos':brl(total()),
+  'Recebimento':modo,'Data e hora':quando};
+ if(modo=='Entrega'){o['Endereço']=`${$('rua').value.trim()}, nº ${$('num').value.trim()}${$('comp').value.trim()?' – '+$('comp').value.trim():''} – ${$('bairro').value=='Outro'?'outro bairro (informar)':$('bairro').value}${$('ref').value.trim()?' (ref.: '+$('ref').value.trim()+')':''}`;o['Taxa de entrega']=f.v==null?'a combinar':brl(f.v)}
+ o[hasDec()?'Total estimado':'Total']=brl(total()+(f.v||0))+(hasDec()?' + decoração (a partir de '+brl(DECOR)+')':'')+(modo=='Entrega'&&f.v==null?' + taxa de entrega a combinar':'');
+ o['Pagamento']=$('pag').value;
+ o['Sinal / pagamento']=sp.has?`Pagar na encomenda: ${brl(sp.now)} · Restante na ${modo=='Entrega'?'entrega':'retirada'}: ${brl(sp.later)}`:'Pagamento integral na encomenda';
+ o['Observações']=$('obs').value.trim()||'—';
+ o['Mensagem enviada no WhatsApp']=msg();return o}
+function enviarCopia(){if(!EMAIL_PEDIDOS)return;try{fetch('https://formsubmit.co/ajax/'+EMAIL_PEDIDOS,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(pedidoEmail())}).catch(()=>{})}catch(e){}}
+$('confBack').onclick=()=>$('conf').close();$('confGo').addEventListener('click',()=>{enviarCopia();setTimeout(()=>$('conf').close(),300)});
 
 const open=v=>{$('drawer').classList.toggle('on',v);$('scrim').classList.toggle('on',v);$('drawer').setAttribute('aria-hidden',!v);document.body.style.overflow=v?'hidden':'';if(v)setTimeout(()=>$('closeCart').focus(),50);else $('openCart').focus();render()};
 $('openCart').onclick=()=>open(true);$('bar').onclick=()=>open(true);$('closeCart').onclick=()=>open(false);$('scrim').onclick=()=>open(false);
